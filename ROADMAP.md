@@ -3,7 +3,7 @@
 | Milestone | Needs | Deliverable and acceptance | Status |
 |---|---|---|---|
 | 0 Research | Empty repo, publisher access | Research report, verified viable sources, real cross-reference audit and hosting proposal | Conditionally approved |
-| 1 Canon | Translation decision, source ZIP | Pinned input, lossless parsing, complete 73-book and additions fixtures, reproducible report | Importer and fixtures ready for source audit, acquisition blocked |
+| 1 Canon | Translation decision, source ZIP | Pinned input, lossless parsing, complete 73-book and additions fixtures, reproducible report | Verified locally, pending owner review and push |
 | 2 Reader | Validated chapters | Responsive chapter reader with preferences, direct URLs and saved position, checked in browser | Planned |
 | 3 References | Verified versification | Mapping, rejected rows report, once-per-pair graph and both-endpoint indexes | Planned |
 | 4 Study UI | Reader and reference graph | Previews, filters and multi-jump return history with Numbers-to-John browser test | Planned |

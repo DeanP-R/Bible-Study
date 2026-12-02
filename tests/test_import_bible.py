@@ -37,6 +37,15 @@ class ImportTests(TestCase):
         self.assertEqual("".join("\\" + item["marker"] + item["raw"] for item in events[1:]),
                          body.split("\\c 2")[0])
 
+    def test_tagged_verse_with_selah_and_note_tail(self):
+        body = r'\v 1 \w Word|strong="H1"\w*\f + \ft A note.\f* after.\qs Selah.\qs*'
+        _, result = parse_book(book_source("PSA", body))
+        events = result["chapters"][0]["events"]
+        self.assertEqual(events[1]["label"], "1")
+        self.assertEqual(events[2]["text"].strip(), "Word")
+        self.assertEqual(events[6]["text"], " after.")
+        self.assertEqual(events[7]["marker"], "qs")
+
     def test_invalid_and_overlapping_identifiers(self):
         self.assertEqual(verse_bounds("2a-3b"), ((2, "a"), (3, "b")))
         for label in ("2-1", "0", "1:2", "01", "2--3"):

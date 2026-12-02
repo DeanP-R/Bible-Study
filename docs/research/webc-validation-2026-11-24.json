@@ -1,0 +1,909 @@
+{
+  "chapter_assets": 1328,
+  "chapter_bytes": 94907729,
+  "maximum_chapter_bytes": 300092,
+  "average_chapter_bytes": 71466.66340361445,
+  "metadata_bytes": 12910,
+  "source_bytes": 3091027,
+  "verse_labels": 35408,
+  "books": [
+    {
+      "book": "GEN",
+      "source_book": "GEN",
+      "names": {
+        "h": "Genesis",
+        "toc1": "The First Book of Moses, Commonly Called Genesis",
+        "toc2": "Genesis",
+        "toc3": "Gen"
+      },
+      "chapter_count": 50,
+      "verse_labels": 1533
+    },
+    {
+      "book": "EXO",
+      "source_book": "EXO",
+      "names": {
+        "h": "Exodus",
+        "toc1": "The Second Book of Mosis, Commonly Called Exodus",
+        "toc2": "Exodus",
+        "toc3": "Exo"
+      },
+      "chapter_count": 40,
+      "verse_labels": 1213
+    },
+    {
+      "book": "LEV",
+      "source_book": "LEV",
+      "names": {
+        "h": "Leviticus",
+        "toc1": "The Third Book of Mosis, Commonly Called Leviticus",
+        "toc2": "Leviticus",
+        "toc3": "Lev"
+      },
+      "chapter_count": 27,
+      "verse_labels": 859
+    },
+    {
+      "book": "NUM",
+      "source_book": "NUM",
+      "names": {
+        "h": "Numbers",
+        "toc1": "The Fourth Book of Moses, Commonly Called Numbers",
+        "toc2": "Numbers",
+        "toc3": "Num"
+      },
+      "chapter_count": 36,
+      "verse_labels": 1288
+    },
+    {
+      "book": "DEU",
+      "source_book": "DEU",
+      "names": {
+        "h": "Deuteronomy",
+        "toc1": "The Fifth Book of Moses, Commonly Called Deuteronomy",
+        "toc2": "Deuteronomy",
+        "toc3": "Deu"
+      },
+      "chapter_count": 34,
+      "verse_labels": 959
+    },
+    {
+      "book": "JOS",
+      "source_book": "JOS",
+      "names": {
+        "h": "Joshua",
+        "toc1": "The Book of Joshua",
+        "toc2": "Joshua",
+        "toc3": "Jos"
+      },
+      "chapter_count": 24,
+      "verse_labels": 658
+    },
+    {
+      "book": "JDG",
+      "source_book": "JDG",
+      "names": {
+        "h": "Judges",
+        "toc1": "The Book of Judges",
+        "toc2": "Judges",
+        "toc3": "Jdg"
+      },
+      "chapter_count": 21,
+      "verse_labels": 618
+    },
+    {
+      "book": "RUT",
+      "source_book": "RUT",
+      "names": {
+        "h": "Ruth",
+        "toc1": "The Book of Ruth",
+        "toc2": "Ruth",
+        "toc3": "Rut"
+      },
+      "chapter_count": 4,
+      "verse_labels": 85
+    },
+    {
+      "book": "1SA",
+      "source_book": "1SA",
+      "names": {
+        "h": "1 Samuel",
+        "toc1": "The First Book of Samuel",
+        "toc2": "1 Samuel",
+        "toc3": "1Sa"
+      },
+      "chapter_count": 31,
+      "verse_labels": 810
+    },
+    {
+      "book": "2SA",
+      "source_book": "2SA",
+      "names": {
+        "h": "2 Samuel",
+        "toc1": "The Second Book of Samuel",
+        "toc2": "2 Samuel",
+        "toc3": "2Sa"
+      },
+      "chapter_count": 24,
+      "verse_labels": 695
+    },
+    {
+      "book": "1KI",
+      "source_book": "1KI",
+      "names": {
+        "h": "1 Kings",
+        "toc1": "The First Book of Kings",
+        "toc2": "1 Kings",
+        "toc3": "1Ki"
+      },
+      "chapter_count": 22,
+      "verse_labels": 816
+    },
+    {
+      "book": "2KI",
+      "source_book": "2KI",
+      "names": {
+        "h": "2 Kings",
+        "toc1": "The Second Book of Kings",
+        "toc2": "2 Kings",
+        "toc3": "2Ki"
+      },
+      "chapter_count": 25,
+      "verse_labels": 719
+    },
+    {
+      "book": "1CH",
+      "source_book": "1CH",
+      "names": {
+        "h": "1 Chronicles",
+        "toc1": "The First Book of Chronicles",
+        "toc2": "1 Chronicles",
+        "toc3": "1Ch"
+      },
+      "chapter_count": 29,
+      "verse_labels": 942
+    },
+    {
+      "book": "2CH",
+      "source_book": "2CH",
+      "names": {
+        "h": "2 Chronicles",
+        "toc1": "The Second Book of Chronicles",
+        "toc2": "2 Chronicles",
+        "toc3": "2Ch"
+      },
+      "chapter_count": 36,
+      "verse_labels": 822
+    },
+    {
+      "book": "EZR",
+      "source_book": "EZR",
+      "names": {
+        "h": "Ezra",
+        "toc1": "The Book of Ezra",
+        "toc2": "Ezra",
+        "toc3": "Ezr"
+      },
+      "chapter_count": 10,
+      "verse_labels": 280
+    },
+    {
+      "book": "NEH",
+      "source_book": "NEH",
+      "names": {
+        "h": "Nehemiah",
+        "toc1": "The Book of Nehemiah",
+        "toc2": "Nehemiah",
+        "toc3": "Neh"
+      },
+      "chapter_count": 13,
+      "verse_labels": 406
+    },
+    {
+      "book": "TOB",
+      "source_book": "TOB",
+      "names": {
+        "h": "Tobit",
+        "toc1": "Tobit",
+        "toc2": "Tobit",
+        "toc3": "Tob"
+      },
+      "chapter_count": 14,
+      "verse_labels": 244
+    },
+    {
+      "book": "JDT",
+      "source_book": "JDT",
+      "names": {
+        "h": "Judith",
+        "toc1": "Judith",
+        "toc2": "Judith",
+        "toc3": "Jdt"
+      },
+      "chapter_count": 16,
+      "verse_labels": 339
+    },
+    {
+      "book": "EST",
+      "source_book": "ESG",
+      "names": {
+        "h": "Esther (Greek)",
+        "toc1": "Esther (Greek)",
+        "toc2": "Esther (Greek)",
+        "toc3": "EsG"
+      },
+      "chapter_count": 10,
+      "verse_labels": 205
+    },
+    {
+      "book": "1MA",
+      "source_book": "1MA",
+      "names": {
+        "h": "1 Maccabees",
+        "toc1": "The First Book of the Maccabees",
+        "toc2": "1 Maccabees",
+        "toc3": "1Ma"
+      },
+      "chapter_count": 16,
+      "verse_labels": 924
+    },
+    {
+      "book": "2MA",
+      "source_book": "2MA",
+      "names": {
+        "h": "2 Maccabees",
+        "toc1": "The Second Book of the Maccabees",
+        "toc2": "2 Maccabees",
+        "toc3": "2Ma"
+      },
+      "chapter_count": 15,
+      "verse_labels": 555
+    },
+    {
+      "book": "JOB",
+      "source_book": "JOB",
+      "names": {
+        "h": "Job",
+        "toc1": "The Book of Job",
+        "toc2": "Job",
+        "toc3": "Job"
+      },
+      "chapter_count": 42,
+      "verse_labels": 1070
+    },
+    {
+      "book": "PSA",
+      "source_book": "PSA",
+      "names": {
+        "h": "Psalms",
+        "toc1": "The Psalms",
+        "toc2": "Psalms",
+        "toc3": "Psa"
+      },
+      "chapter_count": 150,
+      "verse_labels": 2461
+    },
+    {
+      "book": "PRO",
+      "source_book": "PRO",
+      "names": {
+        "h": "Proverbs",
+        "toc1": "The Proverbs",
+        "toc2": "Proverbs",
+        "toc3": "Pro"
+      },
+      "chapter_count": 31,
+      "verse_labels": 915
+    },
+    {
+      "book": "ECC",
+      "source_book": "ECC",
+      "names": {
+        "h": "Ecclesiastes",
+        "toc1": "Ecclesiates or, The Preacher",
+        "toc2": "Ecclesiastes",
+        "toc3": "Ecc"
+      },
+      "chapter_count": 12,
+      "verse_labels": 222
+    },
+    {
+      "book": "SNG",
+      "source_book": "SNG",
+      "names": {
+        "h": "Song of Solomon",
+        "toc1": "The Song of Solomon",
+        "toc2": "Song of Solomon",
+        "toc3": "Sng"
+      },
+      "chapter_count": 8,
+      "verse_labels": 117
+    },
+    {
+      "book": "WIS",
+      "source_book": "WIS",
+      "names": {
+        "h": "Wisdom of Solomon",
+        "toc1": "The Wisdom of Solomon",
+        "toc2": "Wisdom",
+        "toc3": "Wis"
+      },
+      "chapter_count": 19,
+      "verse_labels": 436
+    },
+    {
+      "book": "SIR",
+      "source_book": "SIR",
+      "names": {
+        "h": "Sirach",
+        "toc1": "The Wisdom of Jesus the Son of Sirach, or Ecclesiasticus",
+        "toc2": "Sirach",
+        "toc3": "Sir"
+      },
+      "chapter_count": 51,
+      "verse_labels": 1383
+    },
+    {
+      "book": "ISA",
+      "source_book": "ISA",
+      "names": {
+        "h": "Isaiah",
+        "toc1": "The Book of Isaiah",
+        "toc2": "Isaiah",
+        "toc3": "Isa"
+      },
+      "chapter_count": 66,
+      "verse_labels": 1292
+    },
+    {
+      "book": "JER",
+      "source_book": "JER",
+      "names": {
+        "h": "Jeremiah",
+        "toc1": "The Book of Jeremiah",
+        "toc2": "Jeremiah",
+        "toc3": "Jer"
+      },
+      "chapter_count": 52,
+      "verse_labels": 1364
+    },
+    {
+      "book": "LAM",
+      "source_book": "LAM",
+      "names": {
+        "h": "Lamentations",
+        "toc1": "The Lamentations of Jeremiah",
+        "toc2": "Lamentations",
+        "toc3": "Lam"
+      },
+      "chapter_count": 5,
+      "verse_labels": 154
+    },
+    {
+      "book": "BAR",
+      "source_book": "BAR",
+      "names": {
+        "h": "Baruch",
+        "toc1": "Baruch",
+        "toc2": "Baruch",
+        "toc3": "Bar"
+      },
+      "chapter_count": 6,
+      "verse_labels": 213
+    },
+    {
+      "book": "EZK",
+      "source_book": "EZK",
+      "names": {
+        "h": "Ezekiel",
+        "toc1": "The Book of Ezekiel",
+        "toc2": "Ezekiel",
+        "toc3": "Eze"
+      },
+      "chapter_count": 48,
+      "verse_labels": 1273
+    },
+    {
+      "book": "DAN",
+      "source_book": "DAG",
+      "names": {
+        "h": "Daniel (Greek)",
+        "toc1": "The Book of Daniel with Greek Portions",
+        "toc2": "Daniel (Greek)",
+        "toc3": "DaG"
+      },
+      "chapter_count": 14,
+      "verse_labels": 530
+    },
+    {
+      "book": "HOS",
+      "source_book": "HOS",
+      "names": {
+        "h": "Hosea",
+        "toc1": "The Book of Hosea",
+        "toc2": "Hosea",
+        "toc3": "Hos"
+      },
+      "chapter_count": 14,
+      "verse_labels": 197
+    },
+    {
+      "book": "JOL",
+      "source_book": "JOL",
+      "names": {
+        "h": "Joel",
+        "toc1": "The Book of Joel",
+        "toc2": "Joel",
+        "toc3": "Jol"
+      },
+      "chapter_count": 3,
+      "verse_labels": 73
+    },
+    {
+      "book": "AMO",
+      "source_book": "AMO",
+      "names": {
+        "h": "Amos",
+        "toc1": "The Book of Amos",
+        "toc2": "Amos",
+        "toc3": "Amo"
+      },
+      "chapter_count": 9,
+      "verse_labels": 146
+    },
+    {
+      "book": "OBA",
+      "source_book": "OBA",
+      "names": {
+        "h": "Obadiah",
+        "toc1": "The Book of Obadiah",
+        "toc2": "Obadiah",
+        "toc3": "Oba"
+      },
+      "chapter_count": 1,
+      "verse_labels": 21
+    },
+    {
+      "book": "JON",
+      "source_book": "JON",
+      "names": {
+        "h": "Jonah",
+        "toc1": "The Book of Jonah",
+        "toc2": "Jonah",
+        "toc3": "Jon"
+      },
+      "chapter_count": 4,
+      "verse_labels": 48
+    },
+    {
+      "book": "MIC",
+      "source_book": "MIC",
+      "names": {
+        "h": "Micah",
+        "toc1": "The Book of Micah",
+        "toc2": "Micah",
+        "toc3": "Mic"
+      },
+      "chapter_count": 7,
+      "verse_labels": 105
+    },
+    {
+      "book": "NAM",
+      "source_book": "NAM",
+      "names": {
+        "h": "Nahum",
+        "toc1": "The Book of Nahum",
+        "toc2": "Nahum",
+        "toc3": "Nah"
+      },
+      "chapter_count": 3,
+      "verse_labels": 47
+    },
+    {
+      "book": "HAB",
+      "source_book": "HAB",
+      "names": {
+        "h": "Habakkuk",
+        "toc1": "The Book of Habakkuk",
+        "toc2": "Habakkuk",
+        "toc3": "Hab"
+      },
+      "chapter_count": 3,
+      "verse_labels": 56
+    },
+    {
+      "book": "ZEP",
+      "source_book": "ZEP",
+      "names": {
+        "h": "Zephaniah",
+        "toc1": "The Book of Zephaniah",
+        "toc2": "Zephaniah",
+        "toc3": "Zep"
+      },
+      "chapter_count": 3,
+      "verse_labels": 53
+    },
+    {
+      "book": "HAG",
+      "source_book": "HAG",
+      "names": {
+        "h": "Haggai",
+        "toc1": "The Book of Haggai",
+        "toc2": "Haggai",
+        "toc3": "Hag"
+      },
+      "chapter_count": 2,
+      "verse_labels": 38
+    },
+    {
+      "book": "ZEC",
+      "source_book": "ZEC",
+      "names": {
+        "h": "Zechariah",
+        "toc1": "The Book of Zechariah",
+        "toc2": "Zechariah",
+        "toc3": "Zec"
+      },
+      "chapter_count": 14,
+      "verse_labels": 211
+    },
+    {
+      "book": "MAL",
+      "source_book": "MAL",
+      "names": {
+        "h": "Malachi",
+        "toc1": "The Book of Malachi",
+        "toc2": "Malachi",
+        "toc3": "Mal"
+      },
+      "chapter_count": 4,
+      "verse_labels": 55
+    },
+    {
+      "book": "MAT",
+      "source_book": "MAT",
+      "names": {
+        "h": "Matthew",
+        "toc1": "The Good News According to Matthew",
+        "toc2": "Matthew",
+        "toc3": "Mat"
+      },
+      "chapter_count": 28,
+      "verse_labels": 1071
+    },
+    {
+      "book": "MRK",
+      "source_book": "MRK",
+      "names": {
+        "h": "Mark",
+        "toc1": "The Good News According to Mark",
+        "toc2": "Mark",
+        "toc3": "Mrk"
+      },
+      "chapter_count": 16,
+      "verse_labels": 678
+    },
+    {
+      "book": "LUK",
+      "source_book": "LUK",
+      "names": {
+        "h": "Luke",
+        "toc1": "The Good News According to Luke",
+        "toc2": "Luke",
+        "toc3": "Luk"
+      },
+      "chapter_count": 24,
+      "verse_labels": 1151
+    },
+    {
+      "book": "JHN",
+      "source_book": "JHN",
+      "names": {
+        "h": "John",
+        "toc1": "The Good News According to John",
+        "toc2": "John",
+        "toc3": "Jhn"
+      },
+      "chapter_count": 21,
+      "verse_labels": 879
+    },
+    {
+      "book": "ACT",
+      "source_book": "ACT",
+      "names": {
+        "h": "Acts",
+        "toc1": "The Acts of the Apostles",
+        "toc2": "Acts",
+        "toc3": "Act"
+      },
+      "chapter_count": 28,
+      "verse_labels": 1007
+    },
+    {
+      "book": "ROM",
+      "source_book": "ROM",
+      "names": {
+        "h": "Romans",
+        "toc1": "Paul’s Letter to the Romans",
+        "toc2": "Romans",
+        "toc3": "Rom"
+      },
+      "chapter_count": 16,
+      "verse_labels": 434
+    },
+    {
+      "book": "1CO",
+      "source_book": "1CO",
+      "names": {
+        "h": "1 Corinthians",
+        "toc1": "Paul’s First Letter to the Corinthians",
+        "toc2": "1 Corinthians",
+        "toc3": "1Co"
+      },
+      "chapter_count": 16,
+      "verse_labels": 437
+    },
+    {
+      "book": "2CO",
+      "source_book": "2CO",
+      "names": {
+        "h": "2 Corinthians",
+        "toc1": "Paul’s Second Letter to the Corinthians",
+        "toc2": "2 Corinthians",
+        "toc3": "2Co"
+      },
+      "chapter_count": 13,
+      "verse_labels": 257
+    },
+    {
+      "book": "GAL",
+      "source_book": "GAL",
+      "names": {
+        "h": "Galatians",
+        "toc1": "Paul’s Letter to the Galatians",
+        "toc2": "Galatians",
+        "toc3": "Gal"
+      },
+      "chapter_count": 6,
+      "verse_labels": 149
+    },
+    {
+      "book": "EPH",
+      "source_book": "EPH",
+      "names": {
+        "h": "Ephesians",
+        "toc1": "Paul’s Letter to the Ephesians",
+        "toc2": "Ephesians",
+        "toc3": "Eph"
+      },
+      "chapter_count": 6,
+      "verse_labels": 155
+    },
+    {
+      "book": "PHP",
+      "source_book": "PHP",
+      "names": {
+        "h": "Philippians",
+        "toc1": "Paul’s Letter to the Philippians",
+        "toc2": "Philippians",
+        "toc3": "Php"
+      },
+      "chapter_count": 4,
+      "verse_labels": 104
+    },
+    {
+      "book": "COL",
+      "source_book": "COL",
+      "names": {
+        "h": "Colossians",
+        "toc1": "Paul’s Letter to the Colossians",
+        "toc2": "Colossians",
+        "toc3": "Col"
+      },
+      "chapter_count": 4,
+      "verse_labels": 95
+    },
+    {
+      "book": "1TH",
+      "source_book": "1TH",
+      "names": {
+        "h": "1 Thessalonians",
+        "toc1": "Paul’s First Letter to the Thessalonians",
+        "toc2": "1 Thessalonians",
+        "toc3": "1Th"
+      },
+      "chapter_count": 5,
+      "verse_labels": 89
+    },
+    {
+      "book": "2TH",
+      "source_book": "2TH",
+      "names": {
+        "h": "2 Thessalonians",
+        "toc1": "Paul’s Second Letter to the Thessalonians",
+        "toc2": "2 Thessalonians",
+        "toc3": "2Th"
+      },
+      "chapter_count": 3,
+      "verse_labels": 47
+    },
+    {
+      "book": "1TI",
+      "source_book": "1TI",
+      "names": {
+        "h": "1 Timothy",
+        "toc1": "Paul’s First Letter to Timothy",
+        "toc2": "1 Timothy",
+        "toc3": "1Ti"
+      },
+      "chapter_count": 6,
+      "verse_labels": 113
+    },
+    {
+      "book": "2TI",
+      "source_book": "2TI",
+      "names": {
+        "h": "2 Timothy",
+        "toc1": "Paul’s Second Letter to Timothy",
+        "toc2": "2 Timothy",
+        "toc3": "2Ti"
+      },
+      "chapter_count": 4,
+      "verse_labels": 83
+    },
+    {
+      "book": "TIT",
+      "source_book": "TIT",
+      "names": {
+        "h": "Titus",
+        "toc1": "Paul’s Letter to Titus",
+        "toc2": "Titus",
+        "toc3": "Tit"
+      },
+      "chapter_count": 3,
+      "verse_labels": 46
+    },
+    {
+      "book": "PHM",
+      "source_book": "PHM",
+      "names": {
+        "h": "Philemon",
+        "toc1": "Paul’s Letter to Philemon",
+        "toc2": "Philemon",
+        "toc3": "Phm"
+      },
+      "chapter_count": 1,
+      "verse_labels": 25
+    },
+    {
+      "book": "HEB",
+      "source_book": "HEB",
+      "names": {
+        "h": "Hebrews",
+        "toc1": "The Letter to the Hebrews",
+        "toc2": "Hebrews",
+        "toc3": "Heb"
+      },
+      "chapter_count": 13,
+      "verse_labels": 303
+    },
+    {
+      "book": "JAS",
+      "source_book": "JAS",
+      "names": {
+        "h": "James",
+        "toc1": "The Letter from James",
+        "toc2": "James",
+        "toc3": "Jas"
+      },
+      "chapter_count": 5,
+      "verse_labels": 108
+    },
+    {
+      "book": "1PE",
+      "source_book": "1PE",
+      "names": {
+        "h": "1 Peter",
+        "toc1": "Peter’s First Letter",
+        "toc2": "1 Peter",
+        "toc3": "1Pe"
+      },
+      "chapter_count": 5,
+      "verse_labels": 105
+    },
+    {
+      "book": "2PE",
+      "source_book": "2PE",
+      "names": {
+        "h": "2 Peter",
+        "toc1": "Peter’s Second Letter",
+        "toc2": "2 Peter",
+        "toc3": "2Pe"
+      },
+      "chapter_count": 3,
+      "verse_labels": 61
+    },
+    {
+      "book": "1JN",
+      "source_book": "1JN",
+      "names": {
+        "h": "1 John",
+        "toc1": "John’s First Letter",
+        "toc2": "1 John",
+        "toc3": "1Jn"
+      },
+      "chapter_count": 5,
+      "verse_labels": 105
+    },
+    {
+      "book": "2JN",
+      "source_book": "2JN",
+      "names": {
+        "h": "2 John",
+        "toc1": "John’s Second Letter",
+        "toc2": "2 John",
+        "toc3": "2Jn"
+      },
+      "chapter_count": 1,
+      "verse_labels": 13
+    },
+    {
+      "book": "3JN",
+      "source_book": "3JN",
+      "names": {
+        "h": "3 John",
+        "toc1": "John’s Third Letter",
+        "toc2": "3 John",
+        "toc3": "3Jn"
+      },
+      "chapter_count": 1,
+      "verse_labels": 14
+    },
+    {
+      "book": "JUD",
+      "source_book": "JUD",
+      "names": {
+        "h": "Jude",
+        "toc1": "The Letter from Jude",
+        "toc2": "Jude",
+        "toc3": "Jud"
+      },
+      "chapter_count": 1,
+      "verse_labels": 25
+    },
+    {
+      "book": "REV",
+      "source_book": "REV",
+      "names": {
+        "h": "Revelation",
+        "toc1": "The Revelation to John",
+        "toc2": "Revelation",
+        "toc3": "Rev"
+      },
+      "chapter_count": 22,
+      "verse_labels": 404
+    }
+  ],
+  "addition_chapters": {
+    "EST": [
+      1,
+      3,
+      4,
+      5,
+      8,
+      10
+    ],
+    "BAR": [
+      6
+    ],
+    "DAN": [
+      3,
+      13,
+      14
+    ]
+  },
+  "dataset_bytes": 94932864,
+  "validation_report_bytes": 12225,
+  "largest_chapter": "PSA/119.json",
+  "book_count": 73
+}

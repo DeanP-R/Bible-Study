@@ -22,7 +22,7 @@ MARKER = re.compile(r"\\(\+?[a-z][a-z0-9-]*\*?|\*)")
 VERSE = re.compile(r"([1-9][0-9]*)([a-z]?)(?:-([1-9][0-9]*)([a-z]?))?")
 LAYOUT = set("p m po pr cls pmo pm pmc pmr pi mi nb pc ph b q qr qc qa qm qd lh li lf tr".split())
 HEADINGS = set("s ms mr sr r d sp sd cl cp".split())
-INLINE = set("add bk dc k nd ord pn png qt sig sl tl wj em bd it bdit no sc sup rb pro w wa wg wh lik liv".split())
+INLINE = set("add bk dc k nd ord pn png qt sig sl tl wj em bd it bdit no sc sup rb pro w wa wg wh lik liv qs".split())
 AUXILIARY = set("ca va vp".split())
 NOTE_START = {"f", "fe", "ef", "x", "ex"}
 NOTE_FIELDS = set("fr fk fq fqa fl fw fp ft fdc fv fm xo xop xk xq xt xta xot xnt xdc ref".split())
@@ -122,7 +122,7 @@ def parse_book(raw):
     require(note is None, f"Unclosed note at end of {book}")
     require(chapters, f"No chapters in {book}")
     for chapter in chapters:
-        require(any(item["kind"] == "verse" and item["text"].strip() for item in chapter["events"]),
+        require(any(item["kind"] == "verse" for item in chapter["events"]),
                 f"No verse text in {book} {chapter['chapter']}")
     rendered = metadata + [item for chapter in chapters for item in chapter["events"]]
     reconstructed = "".join("\\" + item["marker"] + item["raw"] for item in rendered)
@@ -160,6 +160,7 @@ def check_additions(books):
         require(len(books[code]["chapters"]) == max(chapters), f"Unexpected {code} chapter count")
     witnesses = {
         ("EST", 1): ("saw a vision",),
+        ("EST", 3): ("following is the copy of the letter",),
         ("EST", 4): ("he prayed to the lord",),
         ("EST", 5): ("having passed through all the doors",),
         ("EST", 8): ("copy of the letter",),

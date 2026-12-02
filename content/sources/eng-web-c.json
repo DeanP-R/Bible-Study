@@ -11,8 +11,10 @@
   "redistribution": "Redistribution permitted. Reserve the World English Bible name for faithful copies.",
   "ecclesiastical_approval": "Unestablished",
   "development_status": "Provisionally approved by project owner",
-  "source_version": null,
-  "retrieved_on": null,
-  "archive_bytes": null,
-  "sha256": null
+  "source_version": "2026-11-24",
+  "retrieved_on": "2026-12-02",
+  "archive_bytes": 3091027,
+  "sha256": "e3cb6d144c1cf0317690b56debf0e30040822586d91249dd67bc2b644c3d0427",
+  "acquisition": "Local archive supplied in project workspace",
+  "signing_fingerprint": "54D714D76956DA6673DC1EEA5F62009D93505F26"
 }

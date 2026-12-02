@@ -24,4 +24,4 @@ The audit does not verify that numeric locators exist or correspond semantically
 
 ## Milestone 1 status
 
-The [Milestone 1 checkpoint](docs/MILESTONE_1.md) documents manual acquisition and the current chapter event format, fixtures and unresolved edition comparisons. The checked-in source manifest deliberately leaves acquisition fields unset until an official archive is available.
+The [Milestone 1 checkpoint](docs/MILESTONE_1.md) documents manual acquisition and the current chapter event format, fixtures and unresolved edition comparisons. The source manifest now pins the verified official archive. The separate asset verifier checks signed member hashes and reconstructs each serialized chapter against the original USFM.
