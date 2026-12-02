@@ -2,7 +2,7 @@
 
 A free, reading-first Catholic Bible. The reader includes all 73 books and 1,328 chapters of the World English Bible Catholic edition. The project will add sourced connections between the Testaments in later milestones.
 
-Milestone 1 is approved. The [Milestone 2 report](docs/MILESTONE_2.md) records the reader implementation, measurements and browser verification limits. See the [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md).
+The reader passed its critical browser checks. The [Milestone 2 report](docs/MILESTONE_2.md) documents reader verification, and the [Milestone 3 report](docs/MILESTONE_3.md) documents the reference import and coverage. See the [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md).
 
 ## Run locally on Ubuntu
 

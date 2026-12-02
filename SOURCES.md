@@ -34,3 +34,7 @@ Use links and original summaries with human verification. Permission for bulk re
 | [A Catholic Introduction to the Bible: The Old Testament](https://ignatius.com/a-catholic-introduction-to-the-bible-ioth/) | Ignatius publisher description for Bergsma and Pitre. Full book not reviewed. Candidate for historical and literary context. |
 
 For deployed versions keep a machine-readable manifest with exact download URL, file hash, revision, retrieval date, rightsholder, scope, licence text or notice, credit and transformations. Publish the same information on a Sources page. Initially use system fonts. Record asset and dependency licences at adoption. Select a separate licence for project commentary before accepting publication contributions.
+
+## Milestone 3 source additions
+
+The generated relationship manifest contains the [OpenBible snapshot pin and attribution](content/sources/openbible-2026-09-21.json). Data derived from the snapshot keeps the CC BY 4.0 notice, link and transformation statement. The [KJV chapter-end inventory](content/sources/kjv-chapter-counts.json) retains numeric locator facts extracted from a pinned JSword table and credits CrossWire. The upstream Java code is LGPL-2.1-or-later. No Java code or KJV translation text ships with the reader.

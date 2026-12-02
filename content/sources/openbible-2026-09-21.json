@@ -1,0 +1,13 @@
+{
+  "id": "openbible-2026-09-21",
+  "source_url": "https://a.openbible.info/data/cross-references.zip",
+  "source_page": "https://www.openbible.info/labs/cross-references/",
+  "snapshot_date": "2026-09-21",
+  "archive_bytes": 1983158,
+  "sha256": "83e9db0a08054ed99848531512729f0190dbbac85416f408f2362b5dc36d421d",
+  "mirror_blob": "6b8d5d37c6837164a7c24d4e884bef872073dcd7",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Bible Cross References by OpenBible.info, drawing chiefly on the Treasury of Scripture Knowledge.",
+  "changes": "Mapped to a pinned WEBC edition, reordered into unique pairs, and indexed from both endpoints. Original references and vote counts retained."
+}

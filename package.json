@@ -16,7 +16,10 @@
     "prebuild": "npm run data:build",
     "predev": "npm run data:build",
     "verify:data": "python3 scripts/verify_reader_data.py",
-    "test:integration": "node --test tests/reader-integration.mjs"
+    "test:integration": "node --test tests/reader-integration.mjs",
+    "data:references": "python3 -m scripts.import_references",
+    "test:references": "node --experimental-strip-types --test tests/reference-client.mjs",
+    "report:references": "python3 -m scripts.measure_reference_site"
   },
   "dependencies": {
     "react": "19.2.8",

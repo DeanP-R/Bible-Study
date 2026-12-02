@@ -29,3 +29,7 @@ The [Milestone 1 checkpoint](docs/MILESTONE_1.md) documents manual acquisition a
 ## Production reading assets
 
 `npm run data:build` creates the compact Vite public directory from the pinned input. `npm run verify:data` independently checks all visible Scripture text, number labels, paragraph and poetry marker order, and translator note anchors against the publisher archive. The complete lossless export is useful for forensic comparison and remains outside the production build. See the [Milestone 2 measurements](docs/research/reader-build-measurements.json).
+
+## OpenBible to WEBC
+
+The versioned importer checks the pinned source, reconciles directional and relationship totals, validates both endpoint indexes against the unique records and retains unresolved rows outside the deployed assets. The [Milestone 3 report](docs/MILESTONE_3.md) documents explicit numbering rules and conservative holds. Run `npm run data:references`, then `npm run build` and `npm run report:references` for artifact sizes and full book and chapter coverage.
