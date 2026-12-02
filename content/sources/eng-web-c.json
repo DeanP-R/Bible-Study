@@ -1,0 +1,18 @@
+{
+  "id": "eng-web-c",
+  "name": "World English Bible (Catholic)",
+  "publisher": "eBible.org",
+  "edition": "2020 stable text series",
+  "source_url": "https://ebible.org/Scriptures/eng-web-c_usfm.zip",
+  "alternate_url": "https://ebible.org/Scriptures/eng-web-c_usfx.zip",
+  "terms_url": "https://ebible.org/details.php?id=eng-web-c",
+  "licence": "Publisher dedication to the public domain",
+  "attribution": "World English Bible (Catholic), eBible.org",
+  "redistribution": "Redistribution permitted. Reserve the World English Bible name for faithful copies.",
+  "ecclesiastical_approval": "Unestablished",
+  "development_status": "Provisionally approved by project owner",
+  "source_version": null,
+  "retrieved_on": null,
+  "archive_bytes": null,
+  "sha256": null
+}

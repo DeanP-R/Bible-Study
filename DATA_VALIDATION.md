@@ -21,3 +21,7 @@ The audit does not verify that numeric locators exist or correspond semantically
 4. Deduplicate only normalised equal passage pairs, retain each source locator, original direction, vote and mapping version, count exact and reversed inputs separately, and report overlaps without merging based solely on overlap. Distinguish similar pairs whose intended endpoints differ.
 5. Generate chapter indexes for both endpoints and verify every index round-trips to the same relationship. Require citation records and acceptable rights for all released assets. Keep unvalidated rows out of deployed assets and explicitly recorded in validation output.
 6. Emit JSON and readable summaries with raw, imported, unique, exact, reverse, invalid, unresolved, cross-testament, OT/NT internal, deuterocanonical/additions, explanation, review, unclassified and book coverage counts. Fail CI on canon loss, text mismatch, provenance gaps, invalid deployed pointers, duplicate deployed pairs or unlicensed assets.
+
+## Milestone 1 status
+
+The [Milestone 1 checkpoint](docs/MILESTONE_1.md) documents manual acquisition and the current chapter event format, fixtures and unresolved edition comparisons. The checked-in source manifest deliberately leaves acquisition fields unset until an official archive is available.

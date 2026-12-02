@@ -2,7 +2,7 @@
 
 A free, reading-first Catholic Bible with passage connections that let readers explore how the Testaments illuminate one another and then return to their place.
 
-The project is at Milestone 0. Start with the [feasibility report](docs/MILESTONE_0.md), [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md). This initial repository contains research, design and a reproducible dataset audit. The reader, screenshots and deployment are planned in subsequent milestones.
+Milestone 0 is conditionally approved. [Milestone 1](docs/MILESTONE_1.md) is in progress and awaiting the official archive. Start with the [feasibility report](docs/MILESTONE_0.md), [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md). This initial repository contains research, design, an ingestion checkpoint and a reproducible dataset audit. The reader, screenshots and deployment are planned in subsequent milestones.
 
 ## Reproduce the audit
 

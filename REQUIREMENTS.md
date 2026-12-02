@@ -4,7 +4,7 @@ P0 is required for public release. P1 is planned after the first working reader,
 
 | ID | Priority | Acceptance criteria | Verification | Status |
 |---|---|---|---|---|
-| READ-001 | P0 | Read all 73 books including the seven deuterocanonical books and additions to Esther and Daniel | Edition manifest and additions fixtures, browser smoke across books | Publisher index counted, pipeline planned |
+| READ-001 | P0 | Read all 73 books including the seven deuterocanonical books and additions to Esther and Daniel | Edition manifest and additions fixtures, browser smoke across books | Publisher index counted, full source validation blocked |
 | READ-002 | P0 | Select any book, chapter and verse, navigate adjacent chapters and book boundaries | Chapter rendering integration and navigation Playwright cases | Planned |
 | READ-003 | P0 | Preserve source paragraphs and poetry, provide themes, heading and verse controls, line spacing, type size and width, and distraction-free mode | Source comparison, preference tests and reader screenshots | Planned |
 | READ-004 | P0 | Offer continuation and restore a visible saved verse on reopen | Browser storage and reopen case | Planned |
@@ -14,7 +14,7 @@ P0 is required for public release. P1 is planned after the first working reader,
 | REF-003 | P0 | Restore original anchor and position after consecutive jumps, including refresh and browser back/forward | Multi-hop Numbers → John → Isaiah Playwright case and position assertions | Planned |
 | REF-004 | P0 | Offer standard, all-reference and typology modes with testament, category, evidence and status filters | Filter unit tests and keyboard/mobile browser journeys | Planned |
 | REF-005 | P1 | Show Catholic study links and support Catechism and patristic filters | Citation and filter tests, human content audit | Planned |
-| DATA-001 | P0 | Pin text and provenance, preserve wording and verify valid deployed loci and mappings | Reproducibility, source comparison and semantic mapping tests | Planned |
+| DATA-001 | P0 | Pin text and provenance, preserve wording and verify valid deployed loci and mappings | Reproducibility, source comparison and semantic mapping tests | Importer fixtures passed, full source comparison blocked |
 | DATA-002 | P0 | Count distinct directed rows and unique pairs with auditable rejected and overlap records | Fixture tests for exact, reverse, overlap and unresolved inputs, generated reports | Raw OpenBible measurement reproduced separately from future import |
 | DATA-003 | P0 | Record public terms and attribution for every shipped source and asset | Manifest validation and public Sources page checks | Initial register available |
 | THEO-001 | P0 | Cite supporting evidence for each editorial claim and record actual review status | Editorial ledger and publish-gate validation | Policy drafted |
