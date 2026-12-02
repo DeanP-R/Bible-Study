@@ -52,7 +52,13 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Skip to Scripture");
   await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement.id), "scripture-main");
-  await page.click('nav[aria-label="Chapter navigation"] a:last-child');
+  const nextControl = 'nav[aria-label="Chapter navigation"] a:last-child';
+  const hittable = await page.$eval(nextControl, element => {
+    const rect = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+  });
+  assert.ok(hittable, "The sticky header covers Next chapter after using the skip link");
+  await page.click(nextControl);
   try {
     await expectChapter("GEN", 2, "Genesis 2");
   } catch (error) {
@@ -84,8 +90,24 @@ try {
   await page.waitForFunction(size => getComputedStyle(document.querySelector(".scripture")).fontSize !== size, {}, before);
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "Reading settings");
+  await page.goto(route("JHN", 3));
+  await expectChapter("JHN", 3, "John 3");
+  await page.evaluate(() => {
+    const verse = document.getElementById("verse-18");
+    window.scrollTo(0, verse.getBoundingClientRect().top + window.scrollY - 113);
+  });
+  await page.waitForFunction(() => {
+    const saved = JSON.parse(localStorage.getItem("catholic-bible-study:position-v1"));
+    return saved?.verse === "18" && Math.abs(saved.offset - 113) <= 1;
+  });
+  await page.reload();
+  await expectChapter("JHN", 3, "John 3");
+  const restoredOffset = await page.$eval("#verse-18", verse => verse.getBoundingClientRect().top);
+  assert.ok(Math.abs(restoredOffset - 113) <= 1, "Reading offset changed on chapter refresh");
   await page.goto(base);
   await expectChapter("JHN", 3, "John 3");
+  const reopenedOffset = await page.$eval("#verse-18", verse => verse.getBoundingClientRect().top);
+  assert.ok(Math.abs(reopenedOffset - 113) <= 1, "Reading offset changed when reopening the reader");
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark");
 
   await page.goto(route("PSA", 23));

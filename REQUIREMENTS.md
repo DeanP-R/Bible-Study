@@ -5,9 +5,9 @@ P0 is required for public release. P1 is planned after the first working reader,
 | ID | Priority | Acceptance criteria | Verification | Status |
 |---|---|---|---|---|
 | READ-001 | P0 | Read all 73 books including the seven deuterocanonical books and additions to Esther and Daniel | Edition manifest and additions fixtures, browser smoke across books | Verified in source and generated assets |
-| READ-002 | P0 | Select any book, chapter and verse, navigate adjacent chapters and book boundaries | Chapter rendering integration and Chromium navigation | Integration passed, browser follow-up pending |
-| READ-003 | P0 | Preserve source paragraphs and poetry, provide themes, heading and verse controls, line spacing, type size and width, and distraction-free mode | Source comparison, preference tests and reader screenshots | Source and DOM checks passed, visual verification pending |
-| READ-004 | P0 | Offer continuation and restore a visible saved verse on reopen | Browser storage and reopen case | DOM persistence passed, real viewport check pending |
+| READ-002 | P0 | Select any book, chapter and verse, navigate adjacent chapters and book boundaries | Chapter rendering integration and Chromium navigation | Integration and Chromium passed |
+| READ-003 | P0 | Preserve source paragraphs and poetry, provide themes, heading and verse controls, line spacing, type size and width, and distraction-free mode | Source comparison, preference tests and reader screenshots | Source, DOM and Chromium checks passed |
+| READ-004 | P0 | Offer continuation and restore a visible saved verse on reopen | Browser storage and reopen case | Chromium restored offset within one CSS pixel |
 | READ-005 | P1 | Allow bounded continuous reading across chapters | Keyboard, focus and chapter-boundary browser cases | Planned |
 | REF-001 | P0 | Select a verse or range and preview connected passages with categories, sources and evidence when available | Numbers 21 to John 3 Playwright case and mobile panel case | Planned |
 | REF-002 | P0 | Reach a relationship from either endpoint using one stable record | Reverse-index unit and integration tests | Planned |

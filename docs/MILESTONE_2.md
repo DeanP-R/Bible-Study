@@ -6,7 +6,13 @@ The production reader opens the complete pinned Catholic canon. Choose a testame
 
 Only the edition manifest and current chapter are fetched for reading. The reader restores the last visible verse and scroll offset on reopening the base URL and keeps explicit passage links shareable. Preferences and progress use browser-local storage. No account, service or external API is used by the reader. Edition attribution links to the publisher and identifies ecclesiastical approval as unestablished.
 
-The desktop and mobile screenshot commands are part of the browser suite. A partial Chromium run reached the reader at a repository-prefixed URL, rendered Genesis 1, verified the two data requests, and exercised the keyboard skip link. It timed out after attempting the next chapter control. A sticky-header scroll adjustment followed. Subsequent Chromium launches terminated in the environment before opening a page, and the preview server was denied a listening socket. No screenshot or full post-fix browser pass was obtained. Escalated browser execution was rejected by the automatic approval policy.
+## Browser verification follow-up
+
+The earlier timeout occurred after activating the skip link, while the test waited for Genesis 2. The control selector pointed to the right link and the production manifest and Genesis 1 had loaded under the same repository prefix. The leading explanation is a pointer hit on the sticky header after focus-induced scrolling. The original run did not record the click hit target, so the cause cannot be proven retrospectively. The existing correction sets explicit scroll padding and focuses the main landmark without native focus-induced scrolling. The regression test now checks the link’s actual hit target before it clicks.
+
+Chromium passed the desktop and mobile suite at `/Bible-Study/`. It verified chapter and book navigation, direct passages, reload, keyboard skip and dialog focus, themes, font-size controls, and the mobile picker. With a stable viewport and settings, the saved verse offset returned within one CSS pixel after chapter refresh and reopening. The mobile page returned zero axe violations. Screen-reader testing remains a separate release check.
+
+Some attempts still fail before Chrome accepts a DevTools connection. This is independent of the app and the earlier in-page timeout. Run `npm run build && npm run test:browser` on Ubuntu. The suite writes `artifacts/reader-desktop.png` and `artifacts/reader-mobile.png`. For a manual check, open Genesis 1, use Tab and Enter to skip to Scripture, navigate Next and Previous, choose Tobit via Books at mobile width, reload a link to John 3:14–15, scroll and reopen the base URL, and confirm settings and the exact visible position persist.
 
 ## Dataset measurements
 
@@ -33,17 +39,17 @@ The reduction is **93.85%**. The 1,328 production chapter files average 4,385 by
 | Requirement | Results |
 |---|---|
 | READ-001 | DOM integration opened all 73 books. Independent source verification checked every chapter and all 35,408 verse labels. |
-| READ-002 | DOM integration passed chapter link and direct verse navigation. The follow-up Chromium chapter-navigation run is pending. |
-| READ-003 | Source comparison passed paragraph and poetry order. DOM integration passed poetry rendering and verse-number preference. Implemented theme, size, line spacing and width controls. Visual and mobile validation pending. |
-| READ-004 | DOM integration passed persisted chapter and verse position with simulated geometry. Real viewport scroll restoration pending. |
+| READ-002 | DOM integration passed chapter link and direct verse navigation. Chromium passed next/previous and mobile book navigation. |
+| READ-003 | Source comparison passed paragraph and poetry order. DOM integration passed poetry rendering and verse-number preference. Implemented theme, size, line spacing and width controls. Desktop and mobile screenshots captured and inspected. |
+| READ-004 | DOM integration passed persisted chapter and verse position with simulated geometry. Chromium verified exact restoration to within one CSS pixel. |
 | DATA-001 | Full-corpus independent check matched visible text, layout marker order, verse numbering and note anchor order to the publisher source. Comparison normalises whitespace as the browser does. |
 | DATA-003 | Publisher, terms and provisional translation status are exposed in the edition dialog. |
-| ACC-001 | Native links, buttons and dialogs, labelled controls, visible focus and a skip link implemented. Keyboard skip worked in the partial Chromium run. Sampled text and control colours passed 4.5:1 contrast in all themes. Complete browser keyboard, axe, zoom and screen-reader checks remain open. |
-| HOST-001 | Production build passed. DOM integration checked asset paths at a repository prefix. Chromium loaded the initial production chapter under that prefix. Live Pages verification remains a release gate. |
+| ACC-001 | Native links, buttons and dialogs, labelled controls, visible focus and a skip link implemented. Chromium keyboard skip, dialog focus return and mobile axe passed. Sampled colours passed 4.5:1 in all themes. Manual zoom and screen-reader checks remain release work. |
+| HOST-001 | Production build passed. DOM integration checked asset paths at a repository prefix. Chromium passed navigation and refresh under that prefix. Live Pages verification remains a release gate. |
 | PERF-001 | Production size is measured below both project size budgets. Mobile loading performance is pending. |
 
 Ten Python tests and four integration cases passed, along with TypeScript and the production build. Run the [README commands](../README.md#verify-and-build) on Ubuntu to reproduce the checks. The browser suite records screenshots and checks refresh, focus, touch layout, theme and automated accessibility.
 
 ## Gate and publication
 
-The reader code and generated-data instructions are ready for Milestone 2 review. Complete browser and screenshot verification before treating the milestone as fully verified. Milestone 3 remains gated on owner review. The previous remote baseline was `1c6ba862d8c495ece97aad4ca10294bd6eae8dce`, confirmed by the owner. Find the local Milestone 2 commit in the Git log under `Build the Catholic Bible reader and compact chapter assets`.
+The reader passed the critical browser verification gate for Milestone 3. The previous remote baseline was `1c6ba862d8c495ece97aad4ca10294bd6eae8dce`, confirmed by the owner. Find the local Milestone 2 commit in the Git log under `Build the Catholic Bible reader and compact chapter assets`.
