@@ -215,8 +215,10 @@ def validate_source(data, source):
         require(source.get(key), f"Source metadata has no {key}")
     require(source["id"] == "eng-web-c", "Unexpected source edition")
     date.fromisoformat(source["retrieved_on"])
-    require(source["archive_bytes"] == len(data) and source["sha256"] == sha256(data).hexdigest(),
-            "Archive size or SHA-256 differs from the source pin")
+    digest = sha256(data).hexdigest()
+    candidates = (source, source.get("ci_snapshot", {}))
+    require(any(pin.get("archive_bytes") == len(data) and pin.get("sha256") == digest for pin in candidates),
+            "Archive size or SHA-256 differs from the source pins")
 
 
 def main():

@@ -1,0 +1,94 @@
+name: Publish Bible Study to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Stage pinned data inputs
+        run: |
+          mkdir -p data/raw
+          cp data/snapshots/eng-web-c-2026-11-24-usfm.zip data/raw/eng-web-c_usfm.zip
+          cp data/snapshots/openbible-2026-09-21.zip data/raw/
+      - name: Build and verify Scripture and references
+        run: |
+          npm run data:references
+          npm run build
+          npm run verify:data
+          npm test
+          npm run test:integration
+          npm run test:references
+          npm run report:references
+      - name: Stamp the artifact commit
+        run: |
+          node -e 'require("node:fs").writeFileSync("dist/build-info.json", JSON.stringify({commit: process.env.GITHUB_SHA}) + "\n")'
+      - name: Upload compiled site only
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy compiled site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify public website in desktop and mobile Chromium
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          test -n "$PAGES_URL"
+          npm run test:browser
+      - name: Save public website screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-live-browser
+          path: artifacts/pages-live/
+          if-no-files-found: ignore

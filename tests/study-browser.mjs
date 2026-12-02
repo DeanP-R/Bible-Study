@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 const matchId = "b469d897c536725d2aaee3b7";
 
-export async function verifyStudy(browser, base, output, axePath) {
+export async function verifyStudy(browser, base, output, axePath, publicSite = false) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   const errors = [];
@@ -75,7 +75,10 @@ export async function verifyStudy(browser, base, output, axePath) {
     await panelReady();
     assert.equal(await page.evaluate(() => document.activeElement.id), "study-panel");
     const panelRequests = countSince(mark);
-    const referenceIndex = JSON.parse(await readFile(new URL("../dist/references/eng-web-c/index/NUM/21.json", import.meta.url), "utf8"));
+    const indexPath = "references/eng-web-c/index/NUM/21.json";
+    const referenceIndex = publicSite
+      ? await (await fetch(new URL(indexPath, base))).json()
+      : JSON.parse(await readFile(new URL("../dist/" + indexPath, import.meta.url), "utf8"));
     const owners = new Set(referenceIndex.filter(([, , start, end]) => start <= 9 && end >= 9).map(([owner]) => owner));
     assert.equal(panelRequests.length, owners.size);
     assert.ok(panelRequests.every(path => owners.has(path.split("/relationships/")[1]?.replace(/\.json$/, ""))));

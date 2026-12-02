@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
 import { createServer } from "node:http";
 import { once } from "node:events";
+import { setTimeout as sleep } from "node:timers/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { verifyStudy } from "./study-browser.mjs";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
-const output = fileURLToPath(new URL("../artifacts/", import.meta.url));
+const publicUrl = process.env.PAGES_URL;
+const output = fileURLToPath(new URL(publicUrl ? "../artifacts/pages-live/" : "../artifacts/", import.meta.url));
 const prefix = "/Bible-Study/";
 const contentTypes = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json"};
 const server = createServer(async (request, response) => {
@@ -24,18 +26,62 @@ const server = createServer(async (request, response) => {
   } catch { response.writeHead(404).end(); }
 });
 
+async function waitForDeployment(base, commit) {
+  let detail = "No response";
+  for (let attempt = 0; attempt < 15; attempt++) {
+    try {
+      const url = new URL("build-info.json", base);
+      url.searchParams.set("check", commit + "-" + attempt);
+      const response = await fetch(url, {cache: "no-store", signal: AbortSignal.timeout(5000)});
+      if (response.ok) {
+        const identity = await response.json();
+        if (identity.commit === commit) return;
+        detail = "Served " + identity.commit;
+      } else {
+        detail = "HTTP " + response.status;
+      }
+    } catch (error) {
+      detail = error.message + (error.cause ? " (" + error.cause.message + ")" : "");
+    }
+    if (attempt < 14) await sleep(4000);
+  }
+  throw new Error("Expected the deployed build " + commit + " at " + base + ". " + detail);
+}
+
 let browser;
 try {
   browser = await puppeteer.launch({executablePath: process.env.CHROME_BIN || "/usr/bin/google-chrome", pipe: true, headless: true, timeout: 10000});
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  const base = "http://127.0.0.1:" + server.address().port + prefix;
+  let base;
+  if (publicUrl) {
+    const url = new URL(publicUrl);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.pathname.replace(/\/$/, "") + "/", prefix);
+    url.pathname = prefix;
+    base = url.href;
+    const expected = process.env.EXPECTED_PAGES_COMMIT || process.env.GITHUB_SHA;
+    if (expected) await waitForDeployment(base, expected);
+  } else {
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    base = "http://127.0.0.1:" + server.address().port + prefix;
+  }
   const route = (book, chapter, verse) => base + "#/read/eng-web-c/" + book + "/" + chapter + (verse ? "/" + verse : "");
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const requests = [];
   page.on("request", request => requests.push(request.url()));
+  const required = new Set(["document", "script", "stylesheet", "fetch", "xhr"]);
+  page.on("response", response => {
+    if (response.url().startsWith(base) && required.has(response.request().resourceType()) && response.status() >= 400) {
+      errors.push("HTTP " + response.status() + " " + response.url());
+    }
+  });
+  page.on("requestfailed", request => {
+    if (request.url().startsWith(base) && required.has(request.resourceType())) {
+      errors.push(request.failure()?.errorText + " " + request.url());
+    }
+  });
   const text = selector => page.$eval(selector, element => element.textContent);
   const expectChapter = async (book, chapter, title) => {
     await page.waitForFunction((locator, expected) =>
@@ -45,9 +91,19 @@ try {
   };
   await page.setViewport({width: 1440, height: 1000});
   await mkdir(output, {recursive: true});
-  await page.goto(base);
+  const initial = await page.goto(base);
+  assert.equal(initial?.status(), 200);
+  assert.doesNotMatch(await initial.text(), /src=["']\/src\//, "Repository source HTML is being served");
   await expectChapter("GEN", 1, "Genesis 1");
+  assert.match(await text(".scripture"), /In the beginning/);
+  assert.match(await page.$eval(".scripture", element => getComputedStyle(element).fontFamily), /Georgia/);
   assert.equal(requests.filter(url => url.includes("/bible/")).length, 2);
+  const canon = await page.evaluate(async () => {
+    const response = await fetch(new URL("bible/eng-web-c/manifest.json", location.href));
+    const {books} = await response.json();
+    return [books.length, books.reduce((total, book) => total + book.chapter_count, 0)];
+  });
+  assert.deepEqual(canon, [73, 1328]);
   await page.screenshot({path: resolve(output, "reader-desktop.png")});
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Skip to Scripture");
@@ -139,7 +195,7 @@ try {
   assert.deepEqual(violations, []);
   assert.deepEqual(errors, []);
   if (process.env.READER_ONLY !== "1") {
-    await verifyStudy(browser, base, output, fileURLToPath(new URL("../node_modules/axe-core/axe.min.js", import.meta.url)));
+    await verifyStudy(browser, base, output, fileURLToPath(new URL("../node_modules/axe-core/axe.min.js", import.meta.url)), Boolean(publicUrl));
   }
   console.log("Passed Chromium navigation, reload, persistence, responsive layout, keyboard and axe checks.");
 } finally {

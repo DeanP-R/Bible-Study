@@ -29,6 +29,6 @@ For interactive study and the full browser suite, place the pinned OpenBible ZIP
 
 The browser suite uses system Chrome or Chromium. Set `CHROME_BIN` to its executable if needed. It serves the production build under a GitHub Pages-style project path and captures desktop and mobile PNGs in `artifacts/`. Both the browser and a loopback listening socket are needed for this suite.
 
-The build writes `dist/`, the static site directory for GitHub Pages. Vite uses relative asset paths and the reader uses fragment routes, so a passage URL can be refreshed beneath a repository prefix. Use `npm run preview` to serve the build locally. GitHub Pages deployment is a release milestone.
+The build writes `dist/`, the static site directory for GitHub Pages. Vite uses relative asset paths and the reader uses fragment routes, so a passage URL can be refreshed beneath a repository prefix. Use `npm run preview` to serve the build locally. The [GitHub Pages runbook](docs/PAGES_DEPLOYMENT.md) covers workflow publication, pinned build inputs and live verification.
 
 For the initial cross-reference audit, run `python3 docs/research/measure_openbible.py /path/to/archive.zip` with the [pinned OpenBible ZIP](DATA_VALIDATION.md).

@@ -16,5 +16,11 @@
   "archive_bytes": 3091027,
   "sha256": "e3cb6d144c1cf0317690b56debf0e30040822586d91249dd67bc2b644c3d0427",
   "acquisition": "Local archive supplied in project workspace",
-  "signing_fingerprint": "54D714D76956DA6673DC1EEA5F62009D93505F26"
+  "signing_fingerprint": "54D714D76956DA6673DC1EEA5F62009D93505F26",
+  "ci_snapshot": {
+    "path": "data/snapshots/eng-web-c-2026-11-24-usfm.zip",
+    "archive_bytes": 2958553,
+    "sha256": "281e0a99cc7dba7b5b5562b2f344519768056c876112f11e911d6d779ef69154",
+    "contents": "The 73 canonical USFM members copied byte for byte from the signed publisher archive. Non-Bible packaging omitted."
+  }
 }

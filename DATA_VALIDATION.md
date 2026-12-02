@@ -33,3 +33,7 @@ The [Milestone 1 checkpoint](docs/MILESTONE_1.md) documents manual acquisition a
 ## OpenBible to WEBC
 
 The versioned importer checks the pinned source, reconciles directional and relationship totals, validates both endpoint indexes against the unique records and retains unresolved rows outside the deployed assets. The [Milestone 3 report](docs/MILESTONE_3.md) documents explicit numbering rules and conservative holds. Run `npm run data:references`, then `npm run build` and `npm run report:references` for artifact sizes and full book and chapter coverage.
+
+## Portable CI inputs
+
+Pages CI stages the [tracked snapshots](data/snapshots/README.md) in the existing raw-input directory. The WEBC subset contains the 73 exact canonical USFM members. It has its own pinned size and SHA-256 alongside the original signed archive metadata. Either pin validates this edition. OpenBible uses the existing exact snapshot. Corpus identity, chapter and verse inventory, Scripture integrity, and reference integrity checks run before the deployment artifact is uploaded.
