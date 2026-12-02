@@ -1,0 +1,28 @@
+{
+  "baseline_bytes": 94932864,
+  "baseline_chapter_parts": {
+    "raw_payload_json": 19984063,
+    "duplicated_text_json": 8316673,
+    "event_metadata_and_json": 66606993
+  },
+  "lexical_word_attributes_utf8_subset": 10040820,
+  "baseline_metadata_bytes": 12910,
+  "excluded_validation_bytes": 12225,
+  "reader_bytes": 5838083,
+  "reader_chapter_parts": {
+    "scripture_text_utf8": 4737573,
+    "notes_text_utf8": 114887,
+    "headings_text_utf8": 505,
+    "block_and_json_overhead": 970967
+  },
+  "reader_metadata_bytes": 14151,
+  "chapter_count": 1328,
+  "mean_chapter_bytes": 4385.490963855422,
+  "max_chapter_bytes": 21440,
+  "genesis_1_bytes": 4812,
+  "genesis_1_gzip_bytes": 1480,
+  "production_files": 1332,
+  "production_bytes": 6050704,
+  "shell_bytes": 212621,
+  "shell_gzip_bytes": 66684
+}

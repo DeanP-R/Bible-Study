@@ -25,3 +25,7 @@ The audit does not verify that numeric locators exist or correspond semantically
 ## Milestone 1 status
 
 The [Milestone 1 checkpoint](docs/MILESTONE_1.md) documents manual acquisition and the current chapter event format, fixtures and unresolved edition comparisons. The source manifest now pins the verified official archive. The separate asset verifier checks signed member hashes and reconstructs each serialized chapter against the original USFM.
+
+## Production reading assets
+
+`npm run data:build` creates the compact Vite public directory from the pinned input. `npm run verify:data` independently checks all visible Scripture text, number labels, paragraph and poetry marker order, and translator note anchors against the publisher archive. The complete lossless export is useful for forensic comparison and remains outside the production build. See the [Milestone 2 measurements](docs/research/reader-build-measurements.json).

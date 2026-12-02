@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 /data/raw/
 /public/data/
+/node_modules/
+/dist/
+/reader-public/
+/artifacts/

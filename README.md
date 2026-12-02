@@ -1,11 +1,32 @@
 # Catholic Bible Study
 
-A free, reading-first Catholic Bible with passage connections that let readers explore how the Testaments illuminate one another and then return to their place.
+A free, reading-first Catholic Bible. The reader includes all 73 books and 1,328 chapters of the World English Bible Catholic edition. The project will add sourced connections between the Testaments in later milestones.
 
-Milestone 0 is conditionally approved. [Milestone 1](docs/MILESTONE_1.md) has validated the complete WEBC archive and awaits owner review. Start with the [feasibility report](docs/MILESTONE_0.md), [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md). This initial repository contains research, design, an ingestion checkpoint and a reproducible dataset audit. The reader, screenshots and deployment are planned in subsequent milestones.
+Milestone 1 is approved. The [Milestone 2 report](docs/MILESTONE_2.md) records the reader implementation, measurements and browser verification limits. See the [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md).
 
-## Reproduce the audit
+## Run locally on Ubuntu
 
-Use Python 3.10 or later and the checksum-pinned OpenBible ZIP described in [Data validation](DATA_VALIDATION.md). Run `python3 docs/research/measure_openbible.py /path/to/archive.zip`. Compare its output with the checked-in report. No package installation is required.
+Use Python 3.10+, Node.js 22.12+ and npm. Place the exact pinned [publisher USFM ZIP](https://ebible.org/Scriptures/eng-web-c_usfm.zip) at `data/raw/eng-web-c_usfm.zip`. The accepted SHA-256 and release date are in the [source pin](content/sources/eng-web-c.json). The publisher URL is updated in place. Use a retained copy of the pinned release if the download has changed.
 
-The planned deployment uses GitHub Actions and GitHub Pages from a public repository. See the [architecture](ARCHITECTURE.md) for project-path routing, deployment and performance budgets. Original code is proposed for MIT licensing. Scripture, datasets, original commentary and assets will carry their own terms in the public attribution page.
+```sh
+npm ci
+npm run dev
+```
+
+Open the Local URL printed by Vite. The startup command verifies the source pin and generates reading assets. Chapter URLs such as `#/read/eng-web-c/JHN/3/14-15` can be shared. Reading location and preferences reside in browser-local storage.
+
+## Verify and build
+
+```sh
+npm test
+npm run build
+npm run verify:data
+npm run test:integration
+npm run test:browser
+```
+
+The browser suite uses system Chrome or Chromium. Set `CHROME_BIN` to its executable if needed. It serves the production build under a GitHub Pages-style project path and captures desktop and mobile PNGs in `artifacts/`. Both the browser and a loopback listening socket are needed for this suite.
+
+The build writes `dist/`, the static site directory for GitHub Pages. Vite uses relative asset paths and the reader uses fragment routes, so a passage URL can be refreshed beneath a repository prefix. Use `npm run preview` to serve the build locally. GitHub Pages deployment is a release milestone.
+
+For the initial cross-reference audit, run `python3 docs/research/measure_openbible.py /path/to/archive.zip` with the [pinned OpenBible ZIP](DATA_VALIDATION.md).

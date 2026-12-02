@@ -1,0 +1,37 @@
+{
+  "name": "catholic-bible-study",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "data:build": "python3 -m scripts.build_reader_data",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "python3 -m unittest discover -s tests -v",
+    "test:browser": "node tests/reader-browser.mjs",
+    "prebuild": "npm run data:build",
+    "predev": "npm run data:build",
+    "verify:data": "python3 scripts/verify_reader_data.py",
+    "test:integration": "node --test tests/reader-integration.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "axe-core": "4.13.0",
+    "jsdom": "27.2.0",
+    "puppeteer-core": "24.43.1",
+    "typescript": "5.9.3",
+    "vite": "8.2.1"
+  },
+  "overrides": {
+    "ws": "8.21.3"
+  }
+}
