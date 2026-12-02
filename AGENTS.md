@@ -1,6 +1,6 @@
 # Development guidance
 
-Work in the current roadmap milestone. Milestones 2 and 3 are approved and Milestone 4 is authorised. Milestone 4 feature work is paused until the GitHub Pages deployment is verified on the public URL. Preserve the Milestone 4 review gate before search or personal-study development. Preserve unrelated changes and create focused descriptive commits. Use [REQUIREMENTS.md](REQUIREMENTS.md) to connect changes with verification.
+Work in the current roadmap milestone. Milestones 2 and 3 are approved and Milestone 4 is authorised. The owner prioritised the contextual sidebar redesign within Milestone 4. Public Pages verification remains a release gate. Preserve the Milestone 4 review gate before search or personal-study development. Preserve unrelated changes and create focused descriptive commits. Use [REQUIREMENTS.md](REQUIREMENTS.md) to connect changes with verification.
 
 The application targets free public GitHub Pages and a static browser runtime. Keep personal data on the device. Use typed boundaries between routes, data loaders, editorial records and persistence. Keep raw imports, curated sources and generated output separate. Prefer straightforward code and preserve behaviour through normal reader entry points.
 

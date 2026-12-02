@@ -1,6 +1,6 @@
 # Catholic Bible Study
 
-A free, reading-first Catholic Bible. The reader includes all 73 books and 1,328 chapters of the World English Bible Catholic edition. Cross-reference mode lets readers preview related passages and return to their original reading position.
+A free, reading-first Catholic Bible. The reader includes all 73 books and 1,328 chapters of the World English Bible Catholic edition. The Study sidebar follows visible verses, quotes related passages from the validated Bible, and lets readers return to their original reading position. See the [contextual study review](docs/CONTEXTUAL_STUDY.md).
 
 The reader passed its critical browser checks. The [Milestone 2 report](docs/MILESTONE_2.md) documents reader verification, and the [Milestone 3 report](docs/MILESTONE_3.md) documents the reference import and coverage. See the [Milestone 4 report](docs/MILESTONE_4.md) for the interactive reader, screenshots and measurements. See the [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md).
 

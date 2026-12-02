@@ -116,6 +116,9 @@ function Reader({manifest}: {manifest: Manifest}) {
   const [mode, setMode] = useState(() => readLocal<boolean>("cross-reference-mode", false) === true);
   const [referenceChapter, setReferenceChapter] = useState<{ key: string; refs?: ChapterReferences; error?: true }>();
   const [referenceAttempt, setReferenceAttempt] = useState(0);
+  const [viewport, setViewport] = useState<{key: string; label: string}>();
+  const [focusRequested, setFocusRequested] = useState(0);
+  const studyButton = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const focusDestination = useRef(false);
   const [settings, setSettings] = useState(preferences);
@@ -151,6 +154,7 @@ function Reader({manifest}: {manifest: Manifest}) {
       const restored = entry();
       initial.current = restored.position ?? null;
       setHash(location.hash);
+      setFocusRequested(0);
       setStudy(restored);
       setJump(value => value + 1);
     };
@@ -255,16 +259,43 @@ function Reader({manifest}: {manifest: Manifest}) {
     };
   }, [data, scrollKey, waitingForMarkers]);
 
+  useEffect(() => {
+    if (!mode || !data || selection || !body.current) return;
+    let timer = 0;
+    const anchors = Array.from(body.current.querySelectorAll<HTMLElement>("[data-verse]"));
+    const update = () => {
+      const top = header.current?.getBoundingClientRect().bottom ?? 70;
+      const onScreen = anchors.filter(anchor => {
+        const rect = anchor.getBoundingClientRect();
+        return rect.bottom >= top && rect.top < window.innerHeight;
+      });
+      const first = onScreen[0]?.dataset.verse ?? passage.start ?? "1";
+      const last = onScreen.at(-1)?.dataset.verse ?? first;
+      const start = first.split("-")[0];
+      const end = last.split("-").at(-1) ?? start;
+      const label = start === end ? start : start + "-" + end;
+      setViewport(previous => previous?.key === key && previous.label === label ? previous : {key, label});
+    };
+    const schedule = () => {clearTimeout(timer); timer = window.setTimeout(update, 180);};
+    schedule();
+    window.addEventListener("scroll", schedule, {passive: true});
+    window.addEventListener("resize", schedule);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [key, mode, data, refs, selection?.label]);
+
   useLayoutEffect(() => {
     const before = panelReflow.current;
     if (!before) return;
     panelReflow.current = null;
     const anchor = document.getElementById("verse-" + before.verse);
     if (anchor) window.scrollTo(0, window.scrollY + anchor.getBoundingClientRect().top - before.offset);
-  }, [Boolean(selection)]);
+  }, [mode, navOpen]);
 
   function select(selection: Selection | null) {
-    if (Boolean(selection) !== Boolean(study.selection)) panelReflow.current = currentPosition();
     const next = {...entry(), selection};
     replaceStudy(next);
     setStudy(next);
@@ -275,36 +306,41 @@ function Reader({manifest}: {manifest: Manifest}) {
     initial.current = state.position ?? null;
     focusDestination.current = true;
     setHash(url);
+    setFocusRequested(0);
     setStudy(state);
     setJump(value => value + 1);
   }
 
   function openReferences(label: string, control: HTMLElement) {
     trigger.current = control;
-    select({label, filter: "all"});
+    select({label, filter: "connections"});
+    setFocusRequested(value => value + 1);
   }
 
   function closeReferences() {
+    panelReflow.current = currentPosition();
     select(null);
-    const current = trigger.current?.isConnected ? trigger.current
+    writeLocal("cross-reference-mode", false);
+    setMode(false);
+    const current = trigger.current?.isConnected && !trigger.current.matches(".reference-marker") ? trigger.current
       : [...(body.current?.querySelectorAll<HTMLElement>("[data-refverse]") ?? [])]
         .find(element => element.dataset.refverse === selection?.label);
-    (current ?? body.current)?.focus({preventScroll: true});
+    (current?.matches(".reference-marker") ? studyButton.current : current ?? studyButton.current)?.focus({preventScroll: true});
+    trigger.current = null;
   }
 
   useEffect(() => {
-    if (!selection) return;
+    if (!mode) return;
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !document.querySelector("dialog[open]")) closeReferences();
     };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
-  }, [selection?.label]);
+  }, [mode, key, selection?.label]);
 
-  function follow(target: Passage) {
+  function follow(target: Passage, source: string) {
     const position = currentPosition();
-    const [start, end] = (selection?.label ?? position.verse ?? "").split("-");
-    const from = {position, selection, label: describe({...passage, start, end, endChapter: undefined}, books)};
+    const from = {position, selection, label: source};
     const trail = study.trail;
     replaceStudy({...study, position});
     navigate(passageUrl(target), {selection: null,
@@ -324,9 +360,12 @@ function Reader({manifest}: {manifest: Manifest}) {
   }
 
   function toggleMode() {
-    if (mode) select(null);
-    writeLocal("cross-reference-mode", !mode);
-    setMode(!mode);
+    if (mode) { closeReferences(); return; }
+    panelReflow.current = currentPosition();
+    trigger.current = null;
+    writeLocal("cross-reference-mode", true);
+    setMode(true);
+    setFocusRequested(value => value + 1);
   }
 
   function choose(event: FormEvent) {
@@ -380,8 +419,11 @@ function Reader({manifest}: {manifest: Manifest}) {
     <header ref={header} className="site-header">
       <div className="brand"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M12 6c-2.6-2.4-6-3-10-2v14c4-1 7.4-.4 10 2 2.6-2.4 6-3 10-2V4c-4-1-7.4-.4-10 2v14"/><path d="M5 8c1.7-.1 3 .2 4.3.8M15 8.8c1.3-.6 2.6-.9 4.3-.8"/></svg><span>Catholic Bible Study</span></div>
       <div className="header-actions">
+        <button className="desktop-books-toggle" aria-expanded={navOpen} aria-controls="book-sidebar"
+          onClick={() => {panelReflow.current = currentPosition(); setNavOpen(!navOpen);}}>Books</button>
         <button className="mobile-books" onClick={() => setMobileNav(true)}>Books</button>
         <button className="passage-control" onClick={() => open("passage")} aria-label={"Go to passage, current " + name(current) + " " + passage.chapter}>{name(current)} {passage.chapter} <span aria-hidden="true">⌄</span></button>
+        <button ref={studyButton} className="study-toggle" aria-expanded={mode} onClick={toggleMode}>Study</button>
         <button onClick={() => open("settings")} aria-label="Reading settings" className="settings-button"><span aria-hidden="true">Aa</span><span className="settings-label">Reading settings</span></button>
       </div>
       {study.trail && <nav className="study-trail" aria-label="Reference history">
@@ -389,11 +431,11 @@ function Reader({manifest}: {manifest: Manifest}) {
         <button onClick={() => returnTo(true)}>Return to reading · {study.trail.origin.label}</button>
       </nav>}
     </header>
-    <div className="shell" data-navigation={navOpen} data-study-open={Boolean(selection && refs)}>
-      <aside className="desktop-library">
-        <div className="library-heading"><h2>Books</h2><button onClick={() => setNavOpen(!navOpen)} aria-expanded={navOpen}>{navOpen ? "Hide" : "Show"}</button></div>
-        {navOpen && <nav aria-label="Bible books">{library}</nav>}
-      </aside>
+    <div className="shell" data-navigation={navOpen} data-study-open={mode}>
+      {navOpen && <aside className="desktop-library" id="book-sidebar">
+        <div className="library-heading"><h2>Books</h2></div>
+        <nav aria-label="Bible books">{library}</nav>
+      </aside>}
       <main ref={body} tabIndex={-1} id="scripture-main">
         <div className="reading-column">
           <nav className="chapter-nav" aria-label="Chapter navigation">
@@ -405,12 +447,7 @@ function Reader({manifest}: {manifest: Manifest}) {
             <p>{current.testament === "OT" ? "Old Testament" : "New Testament"}</p>
             <h1>{name(current)} {passage.chapter}</h1>
           </header>
-          <div className="study-controls">
-            <button aria-pressed={mode} onClick={toggleMode}>Cross-reference mode</button>
-            {passage.start && <span className="highlight-label">Highlighted · {describe(passage, books)}</span>}
-          </div>
-          {mode && referenceChapter?.key === key && referenceChapter.error && <p role="status">Cross-references unavailable. <button onClick={() => {setReferenceChapter(undefined); setReferenceAttempt(value => value + 1);}}>Retry</button></p>}
-          {mode && !refs && !(referenceChapter?.key === key && referenceChapter.error) && <p role="status">Loading reference markers…</p>}
+          {passage.start && <p className="highlight-label">Highlighted · {describe(passage, books)}</p>}
           {!route && hash && <p role="status">That passage link is unavailable. Genesis 1 is open.</p>}
           {message && !dialog && <p role="status">{message}</p>}
           {data ? <Scripture chapter={data} passage={passage} settings={settings}
@@ -431,9 +468,11 @@ function Reader({manifest}: {manifest: Manifest}) {
             <button onClick={() => open("sources")}>Reference sources</button></footer>
         </div>
       </main>
+      {mode && <StudyPanel key={key} selection={selection} visible={viewport?.key === key ? viewport.label : passage.start ?? "1"}
+        update={select} refs={refs} passage={passage} books={books} close={closeReferences} follow={follow}
+        focusRequested={focusRequested} retryReferences={referenceChapter?.key === key && referenceChapter.error
+          ? () => {setReferenceChapter(undefined); setReferenceAttempt(value => value + 1);} : undefined}/>}
     </div>
-    {selection && refs && <StudyPanel key={key + ":" + selection.label} selection={selection} update={select}
-      refs={refs} passage={passage} books={books} close={closeReferences} follow={follow}/>}
     {mobileNav && <Dialog title="Books" close={() => setMobileNav(false)}><nav aria-label="Bible books">{library}</nav></Dialog>}
     {dialog && <Dialog title={{passage:"Go to passage", settings:"Reading settings", edition:"Bible edition", note:"Translator note", sources:"Reference sources"}[dialog]} close={() => setDialog(null)}>
       {dialog === "passage" && <><form onSubmit={choose}><label htmlFor="passage-input">Book, chapter or verse</label><div className="passage-field">

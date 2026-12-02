@@ -55,6 +55,12 @@ export function createReferenceReader(root: URL, signal?: AbortSignal) {
       },
       match: (start: number, end = start, crossTestamentOnly = false) =>
         matchingReferences(index, start, end, crossTestamentOnly),
+      async resolveId(owner: string, id: string) {
+        const rows = await cached(shards, "relationships/" + owner + ".json", 32);
+        const relationship = rows.find(row => row[0] === id);
+        if (!relationship) throw new Error("Featured relationship is missing.");
+        return relationship;
+      },
       async resolve(owner: string, offset: number) {
         const rows = await cached(shards, "relationships/" + owner + ".json", 32);
         const relationship = rows[offset];

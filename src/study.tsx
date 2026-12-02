@@ -2,11 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { covers, loadChapter, name, rank } from "./reader";
 import type { Book, Passage } from "./reader";
 import { createReferenceReader } from "./references";
-import type { ChapterReferences, Endpoint } from "./references";
+import type { ChapterReferences, Endpoint, Relationship } from "./references";
 
-export type Filter = "all" | "OT" | "NT" | "cross";
+import { connectionNotes } from "./connection-notes";
+import type { ConnectionNote } from "./connection-notes";
+
+export type Filter = "connections" | "all" | "OT" | "NT";
 export type Selection = { label: string; filter: Filter };
-type Result = { id: string; target: Endpoint; score: number; cross: boolean; order: number };
+type Result = { id: string; current: Endpoint; target: Endpoint; score: number; cross: boolean; note?: ConnectionNote };
 
 const root = new URL(import.meta.env.BASE_URL + "references/eng-web-c/", window.location.href);
 export const chapterReferences = createReferenceReader(root);
@@ -30,8 +33,28 @@ export function describe(passage: Passage, books: Book[]) {
     + (passage.end ? "–" + (passage.endChapter ? passage.endChapter + ":" : "") + passage.end : "");
 }
 
-async function related(refs: ChapterReferences, label: string) {
-  const hits = refs.match(...bounds(label));
+function overlaps(endpoint: Endpoint, passage: Passage, low: number, high: number) {
+  return endpoint.some(([a, b]) => a[0] === passage.book && a[1] <= passage.chapter && b[1] >= passage.chapter
+    && (a[1] !== passage.chapter || a[2] <= high) && (b[1] !== passage.chapter || b[2] >= low));
+}
+
+function result([id, a, b, evidence]: Relationship, side: boolean, cross: boolean): Result {
+  return {id, current: side ? a : b, target: side ? b : a, cross,
+    score: Math.max(...evidence.map(row => row[4])), note: connectionNotes.find(note => note.id === id)};
+}
+
+async function related(refs: ChapterReferences, label: string, passage: Passage, filter: Filter, pinned: boolean, active: () => boolean) {
+  const [low, high] = bounds(label);
+  if (filter === "connections") {
+    const featured = connectionNotes.filter(note => note.contexts.includes(passage.book + "/" + passage.chapter));
+    const rows = await Promise.all(featured.map(note => refs.resolveId(note.owner, note.id)));
+    const found = rows.filter(([, a, b]) => overlaps(a, passage, pinned ? low : 1, pinned ? high : Infinity)
+      || overlaps(b, passage, pinned ? low : 1, pinned ? high : Infinity))
+      .map(row => result(row, overlaps(row[1], passage, 1, Infinity), true));
+    if (found.length || !active()) return found;
+  }
+  const hits = refs.match(low, high);
+  if (filter !== "all") hits.sort((a, b) => Number(b.cross) - Number(a.cross));
   const groups = new Map<string, typeof hits>();
   for (const hit of hits) {
     const group = groups.get(hit.owner) ?? [];
@@ -39,19 +62,12 @@ async function related(refs: ChapterReferences, label: string) {
     group.push(hit);
   }
   const results: Result[] = [];
-  const owners = [...groups.values()];
+  const owners = filter === "connections" ? [...groups.values()].slice(0, 8) : [...groups.values()];
   // Limit parallel network requests even when a verse has many remote owner shards.
-  for (let i = 0; i < owners.length; i += 6) {
-    const batch = await Promise.all(owners.slice(i, i + 6).map(async group => {
-      const rows = await Promise.all(group.map(async hit => {
-        const [id, a, b, evidence] = await refs.resolve(hit.owner, hit.offset);
-        const aSelected = hit.sides.has(0);
-        const score = Math.max(...evidence.map(row => row[4]));
-        return {id, target: aSelected ? b : a, score, cross: hit.cross};
-      }));
-      return rows.flat();
-    }));
-    for (const row of batch.flat()) results.push({...row, order: results.length});
+  for (let i = 0; i < owners.length && active(); i += 6) {
+    const batch = await Promise.all(owners.slice(i, i + 6).map(group =>
+      Promise.all(group.map(async hit => result(await refs.resolve(hit.owner, hit.offset), hit.sides.has(0), hit.cross)))));
+    results.push(...batch.flat());
   }
   return results;
 }
@@ -90,7 +106,7 @@ async function excerpt(passage: Passage, limit: number) {
 }
 
 function Preview({passage}: {passage: Passage}) {
-  const [limit, setLimit] = useState(3);
+  const [limit, setLimit] = useState(2);
   const [result, setResult] = useState<Awaited<ReturnType<typeof excerpt>>>();
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -109,79 +125,112 @@ function Preview({passage}: {passage: Passage}) {
   </div>;
 }
 
-function ReferenceResult({result, books, follow}: {result: Result; books: Book[]; follow: (passage: Passage) => void}) {
-  const [preview, setPreview] = useState<number | null>(null);
-  return <li className="reference-result" data-relationship={result.id}>
-    <div className="result-label">Cross-reference</div>
-    {result.target.map((interval, index) => {
+function ReferenceResult({row, books, follow}: {row: Result; books: Book[]; follow: (passage: Passage, source: string) => void}) {
+  const current = row.current.map(interval => describe(destination(interval), books)).join("; ");
+  return <li className="reference-result" data-relationship={row.id}>
+    <div className="result-label">{row.note?.category ?? "Cross-reference"}</div>
+    {row.note && <h3>{row.note.title}</h3>}
+    <p className="connection-current"><span>Reading</span> {current}</p>
+    {row.target.map((interval, index) => {
       const passage = destination(interval);
+      const heading = describe(passage, books);
       return <div key={index}>
-        <h3>{describe(passage, books)}</h3>
+        <h4><span>Related passage</span> {heading}</h4>
+        <Preview passage={passage}/>
         <div className="reference-actions">
-          <button aria-expanded={preview === index} onClick={() => setPreview(preview === index ? null : index)}>{preview === index ? "Hide preview" : "Preview"}</button>
-          <button onClick={() => follow(passage)} aria-label={"Go to " + describe(passage, books)}>Go to passage</button>
+          <button onClick={() => follow(passage, current)} aria-label={"Go to " + heading}>Go to passage</button>
         </div>
-        {preview === index && <Preview passage={passage}/>}
       </div>;
     })}
+    {row.note && <details open className="connection-evidence">
+      <summary>Explanation and evidence</summary>
+      <p>{row.note.explanation}</p>
+      <p className="result-label">Scripture evidence · {row.note.evidence.map(([label, file], index) =>
+        <span key={file}>{index > 0 && " · "}<a href={"https://ebible.org/eng-web-c/" + file + ".htm"}>{label}</a></span>)}</p>
+      <p className="result-label">Source checked · AI-assisted textual note</p>
+    </details>}
   </li>;
 }
 
-export function StudyPanel({selection, update, refs, passage, books, close, follow}: {
-  selection: Selection; update: (selection: Selection) => void; refs: ChapterReferences;
-  passage: Passage; books: Book[]; close: () => void; follow: (passage: Passage) => void;
+const tabs: [Filter, string][] = [["connections", "Connections"], ["OT", "Old Testament"],
+  ["NT", "New Testament"], ["all", "All references"]];
+
+export function StudyPanel({selection, visible, update, refs, passage, books, close, follow, focusRequested, retryReferences}: {
+  selection: Selection | null; visible: string; update: (selection: Selection | null) => void; refs?: ChapterReferences;
+  passage: Passage; books: Book[]; close: () => void; follow: (passage: Passage, source: string) => void; focusRequested: number;
+  retryReferences?: () => void;
 }) {
   const panel = useRef<HTMLElement>(null);
-  const [values, setValues] = useState<Result[]>();
-  const [failed, setFailed] = useState(false);
+  const [filter, setFilter] = useState<Filter>("connections");
+  const view = selection?.filter === "OT" || selection?.filter === "NT" || selection?.filter === "all" ? selection.filter : selection ? "connections" : filter;
+  const label = selection?.label ?? visible;
+  const [state, setState] = useState<{key: string; values?: Result[]}>();
   const [attempt, setAttempt] = useState(0);
-  const [limit, setLimit] = useState(6);
-  useLayoutEffect(() => { panel.current?.focus({preventScroll: true}); }, []);
+  const [limit, setLimit] = useState(4);
+  const request = label + "|" + view + "|" + Boolean(selection);
+  useLayoutEffect(() => {
+    if (focusRequested && panel.current) {
+      panel.current.scrollTop = 0;
+      panel.current.focus({preventScroll: true});
+    }
+  }, [focusRequested]);
   useEffect(() => {
+    if (!refs) return;
     let active = true;
-    related(refs, selection.label).then(results => { if (active) {setValues(results); setFailed(false);} },
-      () => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [refs, selection.label, attempt]);
+    setLimit(4);
+    related(refs, label, passage, view, Boolean(selection), () => active).then(
+      values => {if (active) setState({key: request, values});},
+      () => {if (active) setState({key: request});},
+    );
+    return () => {active = false;};
+  }, [refs, request, attempt]);
 
-  const bookOrder = new Map(books.map((book, index) => [book.book, index]));
-  const scope = books.find(book => book.book === passage.book)?.testament;
-  const chosen = (values ?? []).filter(result => {
-    if (selection.filter === "all") return true;
-    if (selection.filter === "cross") return result.cross;
-    return books.find(book => book.book === result.target[0][0][0])?.testament === selection.filter;
-  }).sort((a, b) => {
-    const [ap] = a.target[0], [bp] = b.target[0];
-    const span = (item: Result) => item.target.reduce((length, [start, end]) =>
-      length + (start[1] === end[1] ? end[2] - start[2] : (end[1] - start[1]) * 200 + end[2]), 0);
-    return b.score - a.score || Number(b.cross) - Number(a.cross) || span(a) - span(b)
-      || (bookOrder.get(ap[0])! - bookOrder.get(bp[0])!) || ap[1] - bp[1] || ap[2] - bp[2] || a.order - b.order;
-  });
-  const [start, end] = selection.label.split("-");
+  const values = state?.values ?? [];
+  const pending = state?.key !== request;
+  const failed = !pending && !state?.values;
+  const order = new Map(books.map((book, index) => [book.book, index]));
+  const testaments = new Map(books.map(book => [book.book, book.testament]));
+  const [low, high] = bounds(label);
+  const chosen = values.filter(row => view === "connections" || view === "all"
+      || testaments.get(row.target[0][0][0]) === view)
+    .sort((a, b) => {
+      const [ap] = a.target[0], [bp] = b.target[0];
+      return Number(Boolean(b.note)) - Number(Boolean(a.note))
+        || Number(overlaps(b.current, passage, low, high)) - Number(overlaps(a.current, passage, low, high))
+        || Number(b.cross) - Number(a.cross) || b.score - a.score
+        || (order.get(ap[0])! - order.get(bp[0])!) || ap[1] - bp[1] || ap[2] - bp[2];
+    });
+  const [start, end] = label.split("-");
   const heading = describe({...passage, start, end, endChapter: undefined}, books);
   return <aside ref={panel} id="study-panel" className="study-panel" tabIndex={-1} aria-labelledby="study-heading"
     onKeyDown={event => {if (event.key === "Escape") {event.stopPropagation(); close();}}}>
-    <header className="study-heading"><div><div className="result-label">Cross-references</div><h2 id="study-heading">{heading}</h2></div>
-      <button onClick={close} aria-label="Close cross-references">Close</button></header>
+    <header className="study-heading">
+      <div><div className="result-label">{selection ? "Pinned context" : "Following your reading"}</div>
+        <h2 id="study-heading">{heading}</h2></div>
+      <button onClick={close} aria-label="Close study sidebar">Close</button>
+    </header>
     <div className="study-body">
-      <p className="reference-source">Source <a href={SOURCE_URL}>OpenBible.info</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-      {failed ? <p role="alert">References could not be loaded. <button onClick={() => {setFailed(false); setAttempt(attempt + 1);}}>Try again</button></p>
-        : !values ? <p role="status">Loading cross-references…</p>
+      <div className="context-controls">
+        <button onClick={() => {setFilter(view); update(selection ? null : {label, filter: view});}}>
+          {selection ? "Follow reading" : "Pin context"}
+        </button>
+        <a className="reference-source" href={SOURCE_URL}>OpenBible.info</a>
+      </div>
+      <nav className="study-tabs" aria-label="Study views">
+        {tabs.map(([id, title]) => <button key={id} aria-pressed={view === id} onClick={() => {
+          setFilter(id); if (selection) update({...selection, filter: id});
+        }}>{title}</button>)}
+      </nav>
+      {retryReferences ? <p role="alert">This chapter’s reference index could not be loaded. <button onClick={retryReferences}>Retry</button></p>
+        : failed ? <p role="alert">References could not be loaded. <button onClick={() => {setState(undefined); setAttempt(value => value + 1);}}>Retry</button></p>
+        : !state || (pending && !values.length) ? <p role="status">Loading connections…</p>
         : <>
-          <label className="reference-filter">Filter references
-            <select value={selection.filter} onChange={event => {setLimit(6); update({...selection, filter: event.target.value as Filter});}}>
-              <option value="all">All references</option>
-              {scope === "OT" ? <><option value="NT">New Testament</option><option value="OT">Old Testament</option></>
-                : <><option value="OT">Old Testament</option><option value="NT">New Testament</option></>}
-              <option value="cross">Cross-testament</option>
-            </select>
-          </label>
-          <p className="reference-count" role="status">{chosen.length} of {values.length} unique relationships</p>
-          {!chosen.length && <p>No references in this view.</p>}
-          <ul className="reference-list">{chosen.slice(0, limit).map(result => <ReferenceResult key={result.id} result={result} books={books} follow={follow}/>)}</ul>
-          {chosen.length > limit && <button onClick={() => setLimit(limit + 6)}>Show more references</button>}
+          <p className="reference-count">{pending ? "Updating context…" : chosen.length + (chosen.length === 1 ? " connection" : " connections") + " in this view"}</p>
+          {!chosen.length && <p>No related passages in this view. Try another view or choose a different verse.</p>}
+          <ul className="reference-list">{chosen.slice(0, limit).map(row =>
+            <ReferenceResult key={row.id} row={row} books={books} follow={follow}/>)}</ul>
+          {chosen.length > limit && <button onClick={() => setLimit(limit + 4)}>Show more references</button>}
         </>}
-
     </div>
   </aside>;
 }
