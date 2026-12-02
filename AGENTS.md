@@ -1,6 +1,6 @@
 # Development guidance
 
-Work in the current roadmap milestone. Milestones 1 and 2 have passed their data and reader gates. Milestone 3 is authorised. Pause at the Milestone 3 review gate before interactive study work. Preserve unrelated changes and create focused descriptive commits. Use [REQUIREMENTS.md](REQUIREMENTS.md) to connect changes with verification.
+Work in the current roadmap milestone. Milestones 2 and 3 are approved and Milestone 4 is authorised. Pause at the Milestone 4 review gate before search or personal-study development. Preserve unrelated changes and create focused descriptive commits. Use [REQUIREMENTS.md](REQUIREMENTS.md) to connect changes with verification.
 
 The application targets free public GitHub Pages and a static browser runtime. Keep personal data on the device. Use typed boundaries between routes, data loaders, editorial records and persistence. Keep raw imports, curated sources and generated output separate. Prefer straightforward code and preserve behaviour through normal reader entry points.
 

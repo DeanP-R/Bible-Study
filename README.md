@@ -1,8 +1,8 @@
 # Catholic Bible Study
 
-A free, reading-first Catholic Bible. The reader includes all 73 books and 1,328 chapters of the World English Bible Catholic edition. The project will add sourced connections between the Testaments in later milestones.
+A free, reading-first Catholic Bible. The reader includes all 73 books and 1,328 chapters of the World English Bible Catholic edition. Cross-reference mode lets readers preview related passages and return to their original reading position.
 
-The reader passed its critical browser checks. The [Milestone 2 report](docs/MILESTONE_2.md) documents reader verification, and the [Milestone 3 report](docs/MILESTONE_3.md) documents the reference import and coverage. See the [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md).
+The reader passed its critical browser checks. The [Milestone 2 report](docs/MILESTONE_2.md) documents reader verification, and the [Milestone 3 report](docs/MILESTONE_3.md) documents the reference import and coverage. See the [Milestone 4 report](docs/MILESTONE_4.md) for the interactive reader, screenshots and measurements. See the [source register](SOURCES.md), [requirements](REQUIREMENTS.md) and [roadmap](ROADMAP.md).
 
 ## Run locally on Ubuntu
 
@@ -24,6 +24,8 @@ npm run verify:data
 npm run test:integration
 npm run test:browser
 ```
+
+For interactive study and the full browser suite, place the pinned OpenBible ZIP in `data/raw/openbible-2026-09-21.zip` and run `npm run data:references` before starting Vite or building. The Bible reader works with the WEBC ZIP alone. Set `READER_ONLY=1` for the browser regression suite without reference assets.
 
 The browser suite uses system Chrome or Chromium. Set `CHROME_BIN` to its executable if needed. It serves the production build under a GitHub Pages-style project path and captures desktop and mobile PNGs in `artifacts/`. Both the browser and a loopback listening socket are needed for this suite.
 

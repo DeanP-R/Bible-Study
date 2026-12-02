@@ -37,3 +37,9 @@ The reader uses TypeScript, React, Vite and system fonts. A Python verifier inde
 ## Milestone 3 record and lookup separation
 
 The reference snapshot is partitioned separately from the Bible in `references/eng-web-c/`. A chapter index entry is `[ownerChapter, offset, firstVerse, lastVerse, endpointSide, crossTestament]`. Owner shards hold `[id, endpointAIntervals, endpointBIntervals, evidenceRows]`. Each provenance row holds the TSV line, orientation, original endpoints and votes. The manifest gives source notice, schema and mapping version and identifies available chapter indexes. The client loads the chapter index and fetches each required owner shard on demand. Verse lookup and range overlap are independent of chapter rendering. Future editorial records can refer to stable pair IDs without annotating imported records in place.
+
+## Milestone 4 study state
+
+Cross-reference mode loads availability and a chapter index after opt-in. Explicit verse selection resolves matching owner shards, with bounded caches and a bounded number of parallel requests. The panel supplies ordinary cross-references with Testament filters. Preview text and normal reading share the chapter cache. The default reading path requests the Bible manifest and one chapter.
+
+The browser history entry owns its trail, selected verse, filter and reading snapshot. A trail retains an origin separately from its latest source stack. Link jumps add an entry and restore after both chapter and marker geometry settle. Return actions enter a shorter trail, and native browser traversal recovers the respective entry state. Ordinary navigation creates a fresh entry. URL fragments identify chapter-local verse ranges and optionally a final chapter and verse using `start-endChapter~end`. The continuation control advances the highlight chapter by chapter.

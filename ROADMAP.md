@@ -4,9 +4,9 @@
 |---|---|---|---|
 | 0 Research | Empty repo, publisher access | Research report, verified viable sources, real cross-reference audit and hosting proposal | Conditionally approved |
 | 1 Canon | Translation decision, source ZIP | Pinned input, lossless parsing, complete 73-book and additions fixtures, reproducible report | Approved and pushed by owner |
-| 2 Reader | Validated chapters | Responsive chapter reader with preferences, direct URLs and saved position, checked in browser | Critical reader checks passed |
-| 3 References | Verified versification | Mapping, rejected rows report, once-per-pair graph and both-endpoint indexes | Verified locally, ready for review |
-| 4 Study UI | Reader and reference graph | Previews, filters and multi-jump return history with Numbers-to-John browser test | Planned |
+| 2 Reader | Validated chapters | Responsive chapter reader with preferences, direct URLs and saved position, checked in browser | Approved |
+| 3 References | Verified versification | Mapping, rejected rows report, once-per-pair graph and both-endpoint indexes | Approved |
+| 4 Study UI | Reader and reference graph | Previews, filters and multi-jump return history with Numbers-to-John browser test | Verified locally, ready for review |
 | 5 Search and personal study | Stable navigation and schemas | Worker search, local study tools and tested backup round-trip | Planned |
 | 6 Theology | Editorial workflow and research access | At least 100 researched candidates, publishable reviewed records and typology mode | Planned |
 | 7 Catholic study | Rights and reviewers | Catechism, Fathers and deuterocanonical expansion with cited claims and compact presentation | Planned |

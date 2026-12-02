@@ -1,0 +1,47 @@
+{
+  "startup": [
+    "/Bible-Study/bible/eng-web-c/manifest.json",
+    "/Bible-Study/bible/eng-web-c/NUM/21.json"
+  ],
+  "modeRequests": [
+    "/Bible-Study/references/eng-web-c/manifest.json",
+    "/Bible-Study/references/eng-web-c/index/NUM/21.json"
+  ],
+  "panelRequests": [
+    "/Bible-Study/references/eng-web-c/relationships/NUM/21.json"
+  ],
+  "previewRequests": 1,
+  "repeatPreviewRequests": 0,
+  "originVerseOffset": 144.5,
+  "restoredVerseOffset": 144.5,
+  "offsetError": 0,
+  "site_bytes": 61723015,
+  "app_bytes": 228851,
+  "app_gzip_bytes": 71305,
+  "sample_asset_bytes": {
+    "/Bible-Study/bible/eng-web-c/manifest.json": {
+      "raw": 14151,
+      "gzip": 2851
+    },
+    "/Bible-Study/bible/eng-web-c/NUM/21.json": {
+      "raw": 5746,
+      "gzip": 2109
+    },
+    "/Bible-Study/references/eng-web-c/manifest.json": {
+      "raw": 10973,
+      "gzip": 3510
+    },
+    "/Bible-Study/references/eng-web-c/index/NUM/21.json": {
+      "raw": 11112,
+      "gzip": 1498
+    },
+    "/Bible-Study/references/eng-web-c/relationships/NUM/21.json": {
+      "raw": 53107,
+      "gzip": 14261
+    },
+    "/Bible-Study/bible/eng-web-c/JHN/3.json": {
+      "raw": 5108,
+      "gzip": 2040
+    }
+  }
+}

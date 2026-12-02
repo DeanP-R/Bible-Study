@@ -146,3 +146,74 @@ dialog h3 { font-size: 1rem; margin: 1.3rem 0 .65rem; }
   .chapter-heading { margin-top: 2rem; margin-bottom: 1.65rem; }
   .control { padding-inline: .55rem; }
 }
+
+/* Study controls stay separate from selectable Scripture. */
+.site-header { flex-wrap: wrap; }
+.study-trail {
+  flex-basis: 100%; display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem;
+  border-top: 1px solid var(--rule); padding-top: .5rem;
+}
+.study-trail button, .study-controls button { font-size: .85rem; }
+.study-trail button:last-child { color: var(--accent); }
+.study-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1.3rem; }
+.study-controls [aria-pressed=true] { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
+.highlight-label { font-size: .85rem; color: var(--muted); }
+.reference-marker {
+  display: inline-grid; place-items: center; vertical-align: super; width: 24px; height: 24px;
+  min-height: 0; padding: 0; border: 0; margin: 0 .14rem 0 -.16rem;
+  font: 700 .95rem/1 system-ui, sans-serif; color: var(--accent); background: transparent;
+}
+.reference-marker[aria-expanded=true] { background: var(--wash); }
+.verse[data-highlighted=true] { border-bottom: 1px solid currentColor; }
+.passage-continue { color: var(--accent); }
+.study-panel {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 3;
+  width: min(25rem, calc(100vw - 2rem)); max-height: min(75dvh, 45rem); overflow: auto;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px;
+  box-shadow: 0 7px 27px #29231e22; font-size: .9rem;
+}
+.study-panel:focus-visible { outline-offset: -3px; }
+.study-heading {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  position: sticky; top: 0; z-index: 1; padding: .9rem 1rem;
+  border-bottom: 1px solid var(--rule); background: var(--library);
+}
+.study-heading h2 { font: normal 1.55rem/1.2 Georgia, serif; margin: .18rem 0 0; }
+.study-body { padding: 1rem; }
+.reference-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem; }
+.reference-filter select {
+  font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
+  min-height: 44px; border-radius: 3px; padding: .4rem;
+}
+.reference-count, .reference-source, .result-label { color: var(--muted); }
+.result-label { font-size: .79rem; }
+.reference-list { list-style: none; margin: .7rem 0; padding: 0; }
+.reference-result { border-top: 1px solid var(--rule); padding-block: .65rem; }
+.reference-result h3 { font: normal 1.15rem/1.3 Georgia, serif; margin: .2rem 0 .35rem; }
+.reference-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+.reference-actions button { font-size: .83rem; }
+.passage-preview blockquote { margin: .65rem 0 .35rem; font: 1.02rem/1.48 Georgia, serif; padding-left: .7rem; border-left: 2px solid var(--rule); }
+.passage-preview p { margin: .35rem 0; }
+.passage-preview sup { color: var(--accent); }
+@media (max-width: 820px) {
+  .study-panel { right: 0; bottom: 0; width: 100%; max-height: 62dvh; border-radius: 10px 10px 0 0; }
+  .study-trail button { min-height: 40px; }
+}
+.study-panel { scroll-padding-top: 84px; }
+:root { scroll-padding-top: calc(var(--masthead-height, 70px) + 36px); }
+.desktop-library {
+  top: var(--masthead-height, 70px);
+  height: calc(100dvh - var(--masthead-height, 70px));
+}
+[data-navigation=false] .desktop-library { height: auto; }
+.verse-tools { display: inline-block; white-space: nowrap; }
+.reference-marker::before { content: "◇"; }
+.reference-marker { user-select: none; }
+.reference-source { margin: 0 0 .85rem; }
+@media (min-width: 1120px) {
+  .shell[data-study-open=true] main { margin-inline-end: 26.5rem; }
+}
+@media (min-width: 1120px) and (max-width: 1379px) {
+  .shell[data-study-open=true] { grid-template-columns: minmax(0, 1fr); }
+  .shell[data-study-open=true] .desktop-library { display: none; }
+}

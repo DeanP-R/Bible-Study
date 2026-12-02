@@ -5,6 +5,7 @@ import { once } from "node:events";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { verifyStudy } from "./study-browser.mjs";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const output = fileURLToPath(new URL("../artifacts/", import.meta.url));
@@ -137,6 +138,9 @@ try {
   const violations = await page.evaluate(async () => (await window.axe.run()).violations.map(({id, impact}) => ({id, impact})));
   assert.deepEqual(violations, []);
   assert.deepEqual(errors, []);
+  if (process.env.READER_ONLY !== "1") {
+    await verifyStudy(browser, base, output, fileURLToPath(new URL("../node_modules/axe-core/axe.min.js", import.meta.url)));
+  }
   console.log("Passed Chromium navigation, reload, persistence, responsive layout, keyboard and axe checks.");
 } finally {
   if (browser) await browser.close();
